@@ -1,0 +1,124 @@
+{
+  "model_name": "FarmGuardAI MobileNetV2 Cattle Disease Classifier",
+  "version": "2026.09.18-200639",
+  "source": "Local:/content/kagglehub/datasets/ahanafferdous/cattle-disease-dataset-v2/versions/1",
+  "dataset_root": "/content/kagglehub/datasets/ahanafferdous/cattle-disease-dataset-v2/versions/1",
+  "classes": [
+    "FMD",
+    "IBK",
+    "LSD",
+    "Normal"
+  ],
+  "class_counts_after_dedup": {
+    "FMD": 2810,
+    "IBK": 3122,
+    "LSD": 4095,
+    "Normal": 10464
+  },
+  "total_unique_images": 20491,
+  "duplicates_removed": 216,
+  "corrupt_images_removed": 0,
+  "splits": {
+    "train": 14343,
+    "validation": 3074,
+    "test": 3074
+  },
+  "image_size": [
+    224,
+    224
+  ],
+  "architecture": "MobileNetV2 ImageNet transfer learning + fine tuning",
+  "training": {
+    "head_epochs_requested": 10,
+    "fine_tune_epochs_requested": 8,
+    "head_epochs_ran": 10,
+    "fine_tune_epochs_ran": 3,
+    "class_weights": {
+      "FMD": 1.8229537366548043,
+      "IBK": 1.6410755148741418,
+      "LSD": 1.2511339846475924,
+      "Normal": 0.4895221843003413
+    },
+    "seed": 42
+  },
+  "test_metrics": {
+    "accuracy": 0.9515289525048797,
+    "balanced_accuracy": 0.9657300597638845,
+    "macro_f1": 0.9506305124987084,
+    "classification_report": {
+      "FMD": {
+        "precision": 0.918552036199095,
+        "recall": 0.9620853080568721,
+        "f1-score": 0.9398148148148148,
+        "support": 422.0
+      },
+      "IBK": {
+        "precision": 0.9452332657200812,
+        "recall": 0.9936034115138592,
+        "f1-score": 0.9688149688149689,
+        "support": 469.0
+      },
+      "LSD": {
+        "precision": 0.8988095238095238,
+        "recall": 0.9837133550488599,
+        "f1-score": 0.9393468118195957,
+        "support": 614.0
+      },
+      "Normal": {
+        "precision": 0.9877300613496932,
+        "recall": 0.9235181644359465,
+        "f1-score": 0.9545454545454546,
+        "support": 1569.0
+      },
+      "accuracy": 0.9515289525048797,
+      "macro avg": {
+        "precision": 0.9375812217695983,
+        "recall": 0.9657300597638845,
+        "f1-score": 0.9506305124987084,
+        "support": 3074.0
+      },
+      "weighted avg": {
+        "precision": 0.9539885734467964,
+        "recall": 0.9515289525048797,
+        "f1-score": 0.95166455200557,
+        "support": 3074.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        406,
+        2,
+        2,
+        12
+      ],
+      [
+        2,
+        466,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        604,
+        5
+      ],
+      [
+        29,
+        25,
+        66,
+        1449
+      ]
+    ],
+    "test_samples": 3074
+  },
+  "replay_images": 100,
+  "clinical_validation": false,
+  "decision_support_only": true,
+  "supported_species": [
+    "CATTLE"
+  ],
+  "buffalo_external_validation": false,
+  "preprocessing": "Embedded in saved Keras model: MobileNetV2 preprocess_input equivalent (true_divide/subtract ops). Inference must pass float32 RGB 0-255 pixels without external preprocess_input.",
+  "deployment_note": "Disease classes were trained on the cattle disease image dataset. Buffalo images are routed to veterinary review until separately validated."
+}

@@ -1,0 +1,142 @@
+{
+  "project": "FarmGuardAI",
+  "model_type": "Bovine Disease Classification",
+  "version": "1.0.0",
+  "trained_at_utc": "2026-09-13T21:20:58.571571+00:00",
+  "best_model": "RandomForest",
+  "dataset": "researcher1548/livestock-symptoms-and-diseases",
+  "dataset_sha256": "93f676e1decb1dd635ea3a03f0e5dbc3a04cd8df156c2eff4a0a691ad54811c7",
+  "dataset_is_synthetic": true,
+  "clinical_validation": false,
+  "supported_species": [
+    "CATTLE",
+    "BUFFALO"
+  ],
+  "features": [
+    "Species",
+    "Age",
+    "Temperature",
+    "Symptom_1",
+    "Symptom_2",
+    "Symptom_3"
+  ],
+  "disease_classes": [
+    "anthrax",
+    "blackleg",
+    "foot and mouth",
+    "lumpy virus",
+    "pneumonia"
+  ],
+  "rows_after_cleaning": 22492,
+  "duplicates_removed": 0,
+  "split_sizes": {
+    "train": 13466,
+    "validation": 4511,
+    "test": 4515
+  },
+  "species_distribution": {
+    "CATTLE": 11254,
+    "BUFFALO": 11238
+  },
+  "disease_distribution": {
+    "anthrax": 4957,
+    "blackleg": 4889,
+    "foot and mouth": 4873,
+    "pneumonia": 3924,
+    "lumpy virus": 3849
+  },
+  "validation_model_comparison": [
+    {
+      "model": "RandomForest",
+      "accuracy": 0.8257592551540678,
+      "balanced_accuracy": 0.802063386313886,
+      "macro_precision": 0.8020680708180707,
+      "macro_recall": 0.802063386313886,
+      "macro_f1": 0.801924312898419,
+      "weighted_f1": 0.8256605417651125,
+      "log_loss": 0.28812978152666513
+    },
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.8264242961649302,
+      "balanced_accuracy": 0.8029142476444274,
+      "macro_precision": 0.8029744182544963,
+      "macro_recall": 0.8029142476444274,
+      "macro_f1": 0.8018371520676627,
+      "weighted_f1": 0.8255423313122634,
+      "log_loss": 0.24842700340599483
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.8224340500997561,
+      "balanced_accuracy": 0.7983116017892833,
+      "macro_precision": 0.7983022704978826,
+      "macro_recall": 0.7983116017892833,
+      "macro_f1": 0.7979944567059684,
+      "weighted_f1": 0.8221897727443209,
+      "log_loss": 0.26365925241811133
+    },
+    {
+      "model": "ExtraTrees",
+      "accuracy": 0.8213256484149856,
+      "balanced_accuracy": 0.7970102471368294,
+      "macro_precision": 0.7970071138211382,
+      "macro_recall": 0.7970102471368294,
+      "macro_f1": 0.796938356218716,
+      "weighted_f1": 0.8212788761376139,
+      "log_loss": 0.436721991702871
+    },
+    {
+      "model": "HistGradientBoosting",
+      "accuracy": 0.8199955663932609,
+      "balanced_accuracy": 0.7954684178801433,
+      "macro_precision": 0.7954685041368459,
+      "macro_recall": 0.7954684178801433,
+      "macro_f1": 0.7954656705290791,
+      "weighted_f1": 0.8199964229657875,
+      "log_loss": 0.25301203126923244
+    }
+  ],
+  "cross_validation_macro_f1": {
+    "scores": [
+      0.7959947050772924,
+      0.8019257416947948,
+      0.8056936292765281,
+      0.7975887556040228,
+      0.7989453029188128
+    ],
+    "mean": 0.80002962691429,
+    "std": 0.003437742850517496
+  },
+  "test_metrics": {
+    "accuracy": 0.829014396456257,
+    "balanced_accuracy": 0.803449654888792,
+    "macro_precision": 0.8034527855159974,
+    "macro_recall": 0.803449654888792,
+    "macro_f1": 0.803435072465646,
+    "weighted_f1": 0.8289756239593568,
+    "log_loss": 0.2888787210526216
+  },
+  "per_species_test_metrics": {
+    "CATTLE": {
+      "accuracy": 0.8299559471365638,
+      "balanced_accuracy": 0.8083522167487684,
+      "macro_precision": 0.808379046207067,
+      "macro_recall": 0.8083522167487684,
+      "macro_f1": 0.8082371794871795,
+      "weighted_f1": 0.8298196938890772
+    },
+    "BUFFALO": {
+      "accuracy": 0.8280623608017817,
+      "balanced_accuracy": 0.7983777773229915,
+      "macro_precision": 0.798378706374043,
+      "macro_recall": 0.7983777773229915,
+      "macro_f1": 0.7983660665575559,
+      "weighted_f1": 0.8280869836224526
+    }
+  },
+  "python_version": "3.13.15",
+  "scikit_learn_version": "1.6.1",
+  "xgboost_version": "3.4.1",
+  "warning": "Research/FYP AI-assisted screening model. Dataset is synthetic. Not clinically validated and not a replacement for veterinary diagnosis."
+}

@@ -1,0 +1,59 @@
+{
+  "project": "FarmGuardAI",
+  "build": "Phase 1 + Phase 2",
+  "generated_at": "2026-09-19",
+  "files": {
+    "backend/models/cattle_mobilenetv2.keras": {
+      "sha256": "df9d611a230f7718c3b7e13d4fd8144a833b56e920ccd41c69ac0883f52f5366",
+      "bytes": 23676245
+    },
+    "backend/models/cattle_mobilenetv2.metadata.json": {
+      "sha256": "ba76101974b0b582ae3a927b8a8bbc718e5dbb924d646df438f8c185c2191c0c",
+      "bytes": 3182
+    },
+    "backend/models/stage1_health_screen.joblib": {
+      "sha256": "cc1a596dc4f1477c00759f08522816800ce00c81b7067c67ff643712f901ffb6",
+      "bytes": 18793299
+    },
+    "backend/models/stage1_health_screen.metadata.json": {
+      "sha256": "c7920fc10f6fe6212d5babd38a4a2f3d4afc82f368e66b35a9ce95e31d4933bd",
+      "bytes": 2236
+    },
+    "backend/app/ml.py": {
+      "sha256": "3e1417a853ed992ab21290252a62fa6ff17ac557c9d7b3c0efcc05c45a8ce650",
+      "bytes": 19580
+    },
+    "backend/app/routes.py": {
+      "sha256": "ebc3ddd86f15f41496b853d5c27c1d98da8fcf27917a5b5154122cb1dd5315b3",
+      "bytes": 24823
+    },
+    "backend/app/authz.py": {
+      "sha256": "82d1dd52f79b54511dac8831a6638759ceccb3e2ed3e2be59f3c483ccf9d1fb0",
+      "bytes": 1411
+    },
+    "frontend/src/App.tsx": {
+      "sha256": "63bec9a74c34acea1e93e113299aedf62ef4fdb6f2bc69e2a43ef707de86ea1c",
+      "bytes": 31693
+    },
+    "PHASE_1_2_COMPLETION_REPORT.md": {
+      "sha256": "7f480d707ac4584cc43f50043891ebacd011ed5675f357c9a6e11d97379ba4fc",
+      "bytes": 6547
+    },
+    "CORE_VALIDATION_OUTPUT.txt": {
+      "sha256": "8c57754110359f8317a834fba83bc47564261ae58d4caffa2329ef516825b406",
+      "bytes": 3202
+    },
+    "FRONTEND_VALIDATION_OUTPUT.txt": {
+      "sha256": "caaa45775493ea270ae8a2fefa268efd89eda9918763b046bf305b2a1a985970",
+      "bytes": 40
+    },
+    "PYTHON_VALIDATION_OUTPUT.txt": {
+      "sha256": "04d8b6052f931fd482d17d673c1503cad6a172d7b12c98f31a4914e2f8bdd9c1",
+      "bytes": 33
+    },
+    "KERAS_ARCHIVE_VALIDATION_OUTPUT.txt": {
+      "sha256": "ba6dd64b81c49fc09588caa8da4dc40a58690e5083e0dbffc9f47ff1ca918447",
+      "bytes": 307
+    }
+  }
+}

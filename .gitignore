@@ -1,0 +1,56 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / temp files
+*.log
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Local databases / runtime data
+mongo-data/
+data/db/
+
+# User uploads / generated runtime artifacts
+uploads/
+backend/uploads/
+
+# Build artifacts
+build/
+*.egg-info/
+
+# WSL / local-only
+*.swp
+*~
+
+# Local backup copies
+*.before-geofence
+*.tsbuildinfo

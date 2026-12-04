@@ -1,0 +1,82 @@
+{
+  "project": "FarmGuardAI",
+  "model_name": "Stage-1 Random Forest Health Screening",
+  "model_type": "Healthy vs Potentially Unhealthy",
+  "version": "2026.09.19-142815",
+  "trained_at_utc": "2026-09-19T14:28:15.164159+00:00",
+  "source": "FarmGuardAI engineering bootstrap multi-indicator dataset",
+  "dataset_is_synthetic": true,
+  "clinical_validation": false,
+  "decision_support_only": true,
+  "supported_species": [
+    "CATTLE",
+    "BUFFALO"
+  ],
+  "features": [
+    "Species",
+    "Age",
+    "Temperature",
+    "Heart_Rate",
+    "Respiration_Rate",
+    "Appetite",
+    "Activity",
+    "Milk_Yield_Change",
+    "Water_Intake",
+    "Weight_Change",
+    "Body_Condition",
+    "Rumination"
+  ],
+  "classes": [
+    "Healthy",
+    "Potentially Unhealthy"
+  ],
+  "rows": 16000,
+  "train_rows": 12800,
+  "test_rows": 3200,
+  "test_metrics": {
+    "accuracy": 0.9378125,
+    "balanced_accuracy": 0.9351707757216783,
+    "macro_f1": 0.937098214598805,
+    "classification_report": {
+      "Healthy": {
+        "precision": 0.9196477710511832,
+        "recall": 0.9692575406032483,
+        "f1-score": 0.9438011861056199,
+        "support": 1724.0
+      },
+      "Potentially Unhealthy": {
+        "precision": 0.9616775126536515,
+        "recall": 0.9010840108401084,
+        "f1-score": 0.9303952430919902,
+        "support": 1476.0
+      },
+      "accuracy": 0.9378125,
+      "macro avg": {
+        "precision": 0.9406626418524173,
+        "recall": 0.9351707757216783,
+        "f1-score": 0.937098214598805,
+        "support": 3200.0
+      },
+      "weighted avg": {
+        "precision": 0.9390339893653217,
+        "recall": 0.9378125,
+        "f1-score": 0.9376176948905831,
+        "support": 3200.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1671,
+        53
+      ],
+      [
+        146,
+        1330
+      ]
+    ],
+    "test_samples": 3200
+  },
+  "committee_design": "Stage 1 uses multiple physiological/behavioral indicators; a single mild appetite/activity change is insufficient by design.",
+  "scikit_learn_version": "1.8.0",
+  "warning": "Engineering/FYP bootstrap model generated from synthetic multi-indicator data. Replace/retrain with verified labelled cattle/buffalo health data before clinical use."
+}

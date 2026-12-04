@@ -1,0 +1,349 @@
+{
+  "project": "FarmGuardAI",
+  "package": "Phase 1+2+3 Zero-Billing External Vet Discovery",
+  "external_vet_provider": "OpenStreetMap / Overpass (configurable)",
+  "google_maps_api_key_required": false,
+  "payment_card_required": false,
+  "files": [
+    {
+      "path": ".env.example",
+      "size": 1487,
+      "sha256": "c03a39317573a6581fba081def89b215e02173a461a8a6599df3c0ef4aac19ee"
+    },
+    {
+      "path": "CORE_VALIDATION_OUTPUT.txt",
+      "size": 3202,
+      "sha256": "8c57754110359f8317a834fba83bc47564261ae58d4caffa2329ef516825b406"
+    },
+    {
+      "path": "EXTERNAL_VET_DISCOVERY_SETUP.md",
+      "size": 2592,
+      "sha256": "2db67b0bd806ce09d73e43eae50dda400d228bc98b14b7b87d41a221c20013d5"
+    },
+    {
+      "path": "EXTERNAL_VET_INTEGRATION_REPORT.md",
+      "size": 1782,
+      "sha256": "5a63c84743935fcb1d4d5784df0c8473185e446e63d66c2099124cc230bca1d1"
+    },
+    {
+      "path": "EXTERNAL_VET_VALIDATION_OUTPUT.txt",
+      "size": 930,
+      "sha256": "7707c53875ac601d62d049236dae5a882c19880a439142debfe23f87091b3571"
+    },
+    {
+      "path": "FINAL_MANIFEST.json",
+      "size": 2095,
+      "sha256": "4a136e55b93f4cdc89afdac7e21df87a638d992130ce75c2ee37676f635cc327"
+    },
+    {
+      "path": "FRONTEND_PHASE123_OSM_VALIDATION_OUTPUT.txt",
+      "size": 16,
+      "sha256": "7a5eefa3ae856c45b8d065b3d44bd00aaecf6e0c9f25387a0d58c9e55f89a181"
+    },
+    {
+      "path": "FRONTEND_PHASE3_VALIDATION_OUTPUT.txt",
+      "size": 61,
+      "sha256": "d578f9aed285df4bbc4ca7c306e2ac9f90fe20b4441a0b434f4dd0288e433876"
+    },
+    {
+      "path": "FRONTEND_VALIDATION_OUTPUT.txt",
+      "size": 40,
+      "sha256": "caaa45775493ea270ae8a2fefa268efd89eda9918763b046bf305b2a1a985970"
+    },
+    {
+      "path": "KERAS_ARCHIVE_VALIDATION_OUTPUT.txt",
+      "size": 307,
+      "sha256": "ba6dd64b81c49fc09588caa8da4dc40a58690e5083e0dbffc9f47ff1ca918447"
+    },
+    {
+      "path": "PHASE12_CORE_VALIDATION_OUTPUT.txt",
+      "size": 3202,
+      "sha256": "62ea7ef75b65093ed176bdd4988507e346f733973d1127231b4b10a4b84bddf3"
+    },
+    {
+      "path": "PHASE3_CORE_VALIDATION_OUTPUT.txt",
+      "size": 3148,
+      "sha256": "3e3a04630bb918ef4038f86d6233a09e4a7950bd46261374f8edef97a83d3001"
+    },
+    {
+      "path": "PHASE3_REAL_DEVICE_ACCEPTANCE.md",
+      "size": 4927,
+      "sha256": "2549a60f17fffc80a73ab020a4dd2d3abda335c55a3268dc62df383b49913bec"
+    },
+    {
+      "path": "PHASE_1_2_3_COMPLETION_REPORT.md",
+      "size": 4782,
+      "sha256": "ec2d4290f691e7fd2c64519f2f2642ee1a33443100a669f6f08ca6354c9f6226"
+    },
+    {
+      "path": "PHASE_1_2_COMPLETION_REPORT.md",
+      "size": 6547,
+      "sha256": "7f480d707ac4584cc43f50043891ebacd011ed5675f357c9a6e11d97379ba4fc"
+    },
+    {
+      "path": "PHASE_3_COMPLETION_REPORT.md",
+      "size": 8980,
+      "sha256": "85bede339247739ce70e6c81ac66698603c00983e629735d300b01ee4c538130"
+    },
+    {
+      "path": "PYTHON_PHASE123_OSM_VALIDATION_OUTPUT.txt",
+      "size": 20,
+      "sha256": "9cd509c45143d4896015124676078f9e2d1a27ab03ad4c35ff05563fea1dca3e"
+    },
+    {
+      "path": "PYTHON_PHASE123_VALIDATION_OUTPUT.txt",
+      "size": 31,
+      "sha256": "e26e1e143e1b44ad2af6bee4794b0d317f415156e8b522db6e9284c3bd2f75bc"
+    },
+    {
+      "path": "PYTHON_VALIDATION_OUTPUT.txt",
+      "size": 33,
+      "sha256": "04d8b6052f931fd482d17d673c1503cad6a172d7b12c98f31a4914e2f8bdd9c1"
+    },
+    {
+      "path": "README.md",
+      "size": 9854,
+      "sha256": "c29eb3d87aa5a4d2bc456a0825c05d4c481f852872069a29ca67e9a839369acc"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "size": 578,
+      "sha256": "501d716a65d864d5b80b7bb324088ea1cdc3285d55259a8554fc5195c453a6ca"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "size": 944,
+      "sha256": "be4d939cfc578cc3079ca7339b3f66ff48834a2d8025d4abef74f02f8d5b2f3e"
+    },
+    {
+      "path": "backend/app/authz.py",
+      "size": 1696,
+      "sha256": "d73f0495b5a4e6cb58c4ec1520ab05630ad22aadd6efa033e696d8dc46d2f8e2"
+    },
+    {
+      "path": "backend/app/config.py",
+      "size": 3225,
+      "sha256": "4ab0f0ae550ed4e7322987559fc6c16434cae54f2f04f59afaeac3b7fb2679c4"
+    },
+    {
+      "path": "backend/app/db.py",
+      "size": 4780,
+      "sha256": "520468ee9985462c08a1f3fcf7166c043e86f9a917c29a91a14032a590c6269b"
+    },
+    {
+      "path": "backend/app/external_vets.py",
+      "size": 7484,
+      "sha256": "b809d325f14eb5bf3601d04f0cbf97d4337f108d9b1ed07a09f16e409b37bd76"
+    },
+    {
+      "path": "backend/app/geo.py",
+      "size": 5527,
+      "sha256": "66afeca13eadc4105ab7f81d46f5dbeb50e4cbd6f19ce24d04ce32847b48d733"
+    },
+    {
+      "path": "backend/app/ml.py",
+      "size": 19580,
+      "sha256": "3e1417a853ed992ab21290252a62fa6ff17ac557c9d7b3c0efcc05c45a8ce650"
+    },
+    {
+      "path": "backend/app/routes.py",
+      "size": 48964,
+      "sha256": "9d0a3d663bb6409e45469d643413c89d5b365c48f5da384f91bdea259b4df391"
+    },
+    {
+      "path": "backend/app/utils.py",
+      "size": 740,
+      "sha256": "09d0ee4e1c63f4043cc53d4df8e785d2613e76cb5416efa28a10bf0086143c49"
+    },
+    {
+      "path": "backend/models/cattle_mobilenetv2.keras",
+      "size": 23676245,
+      "sha256": "df9d611a230f7718c3b7e13d4fd8144a833b56e920ccd41c69ac0883f52f5366"
+    },
+    {
+      "path": "backend/models/cattle_mobilenetv2.metadata.json",
+      "size": 3182,
+      "sha256": "ba76101974b0b582ae3a927b8a8bbc718e5dbb924d646df438f8c185c2191c0c"
+    },
+    {
+      "path": "backend/models/stage1_health_screen.joblib",
+      "size": 18793299,
+      "sha256": "cc1a596dc4f1477c00759f08522816800ce00c81b7067c67ff643712f901ffb6"
+    },
+    {
+      "path": "backend/models/stage1_health_screen.metadata.json",
+      "size": 2236,
+      "sha256": "c7920fc10f6fe6212d5babd38a4a2f3d4afc82f368e66b35a9ce95e31d4933bd"
+    },
+    {
+      "path": "backend/models/tabular_health.metadata.json",
+      "size": 4147,
+      "sha256": "755a7e3124af5af5d85008b3ad2350ccf1d332fdab8871256a38ee7ee29dc1ed"
+    },
+    {
+      "path": "backend/requirements-dev.txt",
+      "size": 51,
+      "sha256": "460136e8f36c0731744267ba48f64f5c918e9678af492db1ecd053a679993879"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "size": 250,
+      "sha256": "bacfc5e10d1733f70929c6b3f6dbf9f0996ebf4f0bcb9960cf4019ff3d8c4661"
+    },
+    {
+      "path": "backend/tests/run_core_validation.py",
+      "size": 6748,
+      "sha256": "5550cf646654a8c3a488e611d0c3c95ba51bc6a30da67864b9f673dc29b2aa36"
+    },
+    {
+      "path": "backend/tests/run_external_vets_validation.py",
+      "size": 4987,
+      "sha256": "e85dfb7dd74b825cf7de0f42481e64b1638ff918fd9ffec82456a61495028bcd"
+    },
+    {
+      "path": "backend/tests/run_live_phase3_integration.py",
+      "size": 10858,
+      "sha256": "f2c2b623a28c861f77076f366835414a22b44094604b12db20ab6aef3853ea7f"
+    },
+    {
+      "path": "backend/tests/run_phase3_validation.py",
+      "size": 7877,
+      "sha256": "e2e7ae3f797a060da0a68f0380b63954dcb6ff4834e9b468b1e5794a202843d4"
+    },
+    {
+      "path": "backend/tests/test_api_phase12.py",
+      "size": 7022,
+      "sha256": "74824163965708bbd418a97fdb8d4b528adb933fa22520a0928c8417193182eb"
+    },
+    {
+      "path": "backend/tests/test_api_phase3.py",
+      "size": 8334,
+      "sha256": "78c571c05a8706cfa59fd45f037e2884dd9ccc044daea77e8d98763933a9fe8b"
+    },
+    {
+      "path": "backend/training/__init__.py",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/training/bootstrap_demo_model.py",
+      "size": 375,
+      "sha256": "f455cd00c910d18f5c8fb1d46afd5c3d8f0d98fc452af5128d245c1f3fc83819"
+    },
+    {
+      "path": "backend/training/bootstrap_stage1.py",
+      "size": 162,
+      "sha256": "42f12da5de7b64f0cc3f1a7b6658e26a06f12914e789afbec0c815d0d01b44f7"
+    },
+    {
+      "path": "backend/training/create_admin.py",
+      "size": 1209,
+      "sha256": "159b84a84f6e20172504b45e96b48e3f46bc570035cb839837f4c827c3aa1a9b"
+    },
+    {
+      "path": "backend/training/train_disease_stage2.py",
+      "size": 3339,
+      "sha256": "34b81e63f9f376a000f74427db0112cda3898ce072ada7b89d12966f2a069f86"
+    },
+    {
+      "path": "backend/training/train_stage1_health.py",
+      "size": 8743,
+      "sha256": "9ad43cf2ff948732e84d7a1c10aa002102981fe1b0eb3ab09b2d8fe50a08f614"
+    },
+    {
+      "path": "backend/training/train_tabular.py",
+      "size": 701,
+      "sha256": "b94f786d546e41067863f363e479500fc49f4cd178f8a392808d518ad83db193"
+    },
+    {
+      "path": "backend/training/train_vision.py",
+      "size": 151,
+      "sha256": "5e68221e281ad4d2208370d46271cabc2322f556b0de96efa7d7715b496520a8"
+    },
+    {
+      "path": "backend/training/train_vision_final.py",
+      "size": 10988,
+      "sha256": "70e5b8f4eda06182652d3e223e581ddeebc97dd3385be3796beaf91965cc94b0"
+    },
+    {
+      "path": "backend/wsgi.py",
+      "size": 46,
+      "sha256": "d160f6b9f410d6857791b94e3657e0bfa5427dea86195da0f04546090ac1d9e5"
+    },
+    {
+      "path": "docker-compose.yml",
+      "size": 1342,
+      "sha256": "98358f4e53786cbc5489101a53a53557130038da511a8f6449f0f2d4fd56fb06"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "size": 232,
+      "sha256": "5e1b36e459a36c28c094ae54ac5d7044229030a5a8a22da743916aa9bbb055cd"
+    },
+    {
+      "path": "frontend/index.html",
+      "size": 247,
+      "sha256": "f638767204edfdd6ebbf3b5fede8c6f376b426050204a63214cc0624d2aaa03c"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "size": 126,
+      "sha256": "11989193cd39aed49a3109764483d4a06bbdc64618e8e1fb184e5bae9537c765"
+    },
+    {
+      "path": "frontend/package.json",
+      "size": 314,
+      "sha256": "45b05a0855723846808a06d6f313c94e6ffe0b8518a9101d66348d0b6f06db6f"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "size": 52920,
+      "sha256": "32b2ca57e3771a612c99baeb3f9e1e0199762c8cdbe7df0526489ed2b5b20445"
+    },
+    {
+      "path": "frontend/src/api.ts",
+      "size": 1631,
+      "sha256": "b475d56c7c65815296999626385128a745ec735bd4b5ba0f96874d9d8e83b8bd"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "size": 217,
+      "sha256": "d0b04f1c3c06980c209f043df7664c86b69cdb4896226c58b11bc996c39704cb"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "size": 14552,
+      "sha256": "adaff8970c948490b9a83ce3a828a3235e988679e6b7e781136c9e20e67ac937"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "size": 428,
+      "sha256": "7a645d2c68c3bb38f2bca2c4f66562e6085ca0b1ca49de03c409f1a763be79e2"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "size": 128,
+      "sha256": "a64500b58c376b9e886092ce84f9f27c5d8fbd8512b68c757e9e4f461427e865"
+    },
+    {
+      "path": "scripts/create_admin.cmd",
+      "size": 253,
+      "sha256": "6a05a77f6f4b477694c6f96c883748f3ab35cf1233e8812f53e6e1714ca3825e"
+    },
+    {
+      "path": "scripts/verify_phase12.cmd",
+      "size": 525,
+      "sha256": "84a2f869e2ce29068d815a0c12c1b092e09afa6a03fd48889542a016e6747586"
+    },
+    {
+      "path": "scripts/verify_phase123.cmd",
+      "size": 1234,
+      "sha256": "06d05f99cf75ed5bb6920f5837d23601a9752c40442b997e7c7bb8bc84ea88bc"
+    },
+    {
+      "path": "scripts/verify_phase123.sh",
+      "size": 1071,
+      "sha256": "23b73f027f0aa2103ed0cd6a8a587cf4cb545f5104930aa919cf84e844af8b79"
+    }
+  ]
+}

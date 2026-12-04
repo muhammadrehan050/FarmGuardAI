@@ -1,0 +1,1 @@
+PASS: TypeScript/TSX syntax transpilation for 3 source files

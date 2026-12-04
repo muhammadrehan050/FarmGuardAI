@@ -1,0 +1,60 @@
+FarmGuardAI — Phase 3 core validation
+PASS  Coordinate validation accepts legal values
+PASS  Latitude bounds enforced — latitude must be between -90 and 90
+PASS  Longitude bounds enforced — longitude must be between -180 and 180
+PASS  Haversine same-point distance — 0.000000000 km
+PASS  Haversine real Earth-scale distance — 111.195 km for 1° latitude
+PASS  Browser GPS produces GeoJSON [lng,lat] — {'type': 'Point', 'coordinates': [73.0, 33.0]}
+PASS  Accurate browser location accepted for geo matching
+PASS  Poor-accuracy browser location is stored but geo-gated
+PASS  Browser location requires device accuracy — browser geolocation requires accuracy_m from the device
+PASS  Location requires consent — location consent is required before saving a location
+PASS  Manual coordinates require explicit real-world confirmation — manual coordinates must be explicitly confirmed as a real-world location
+PASS  Confirmed manual real-world fallback is usable
+PASS  LSD canonicalization
+PASS  FMD canonicalization
+PASS  IBK canonicalization
+PASS  Specific disease accepted
+PASS  Generic Potentially Unhealthy rejected
+PASS  Generic Review Required rejected
+PASS  LOW geo risk with no verified events
+PASS  MEDIUM geo risk threshold
+PASS  HIGH geo risk threshold
+PASS  Phase3 API contract /location
+PASS  Phase3 API contract /nearby-vets
+PASS  Phase3 API contract /external-vets
+PASS  Phase3 API contract /geo/local-risk
+PASS  Phase3 API contract /admin/geo/overview
+PASS  Phase3 API contract /admin/geo/settings
+PASS  Health endpoint advertises Phase 3
+PASS  Prediction stores immutable location snapshot
+PASS  Case inherits prediction location snapshot
+PASS  Nearby-vet lookup uses Mongo geospatial near query
+PASS  Displayed distance uses server-side Haversine helper
+PASS  Vet claim enforces service radius for geo-located cases
+PASS  Disease geofence requires veterinarian confirmation
+PASS  Generic health labels cannot become disease geo events
+PASS  Location-risk alerts are deduplicated per event/farmer
+PASS  Geo thresholds are administrator configurable
+PASS  Geo defaults are environment configurable
+PASS  Mongo users have 2dsphere location index
+PASS  Disease events have 2dsphere location index
+PASS  Generic user payload strips precise coordinates
+PASS  Frontend uses real browser Geolocation API
+PASS  Frontend requests high accuracy with zero cache
+PASS  Farmer Location & Vets UI exists
+PASS  Vet Service Area UI exists
+PASS  Admin Geo Oversight UI exists
+PASS  Manual location requires explicit confirmation in UI
+PASS  Vet exact coordinates are not rendered in nearby-vet cards
+PASS  Frontend source is mounted read-only for container validation
+PASS  External veterinary discovery is server-side
+PASS  External vet search radius is deployment/admin configurable
+PASS  Frontend labels public map listings as external/unverified
+PASS  No production location hard-code: Jhelum
+PASS  No production location hard-code: Rawalpindi
+PASS  No production location hard-code: Islamabad
+PASS  No production location hard-code: Lahore
+PASS  No production location hard-code: Karachi
+
+ALL PHASE 3 CORE VALIDATION CHECKS PASSED

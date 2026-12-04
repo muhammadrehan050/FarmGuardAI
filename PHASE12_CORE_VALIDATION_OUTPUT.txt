@@ -1,0 +1,45 @@
+FarmGuardAI — Phase 1/2 core validation
+PASS  Stage1 healthy case — {'Healthy': 0.9528690423957583, 'Potentially Unhealthy': 0.04713095760424123}
+PASS  Single mild appetite change is not enough — ['appetite_reduced']
+PASS  No appetite alone is not enough — ['appetite_absent']
+PASS  Multi-indicator severe case — ['body_temperature_severely_abnormal', 'heart_rate_severely_abnormal', 'major_behavioral_change', 'major_milk_yield_drop', 'respiration_rate_severely_abnormal']
+PASS  Severe case risk is HIGH — HIGH
+PASS  Stage1 holdout macro-F1 >= 0.90 — 0.9371 (synthetic bootstrap)
+PASS  Stage1 has multiple indicators — ['Species', 'Age', 'Temperature', 'Heart_Rate', 'Respiration_Rate', 'Appetite', 'Activity', 'Milk_Yield_Change', 'Water_Intake', 'Weight_Change', 'Body_Condition', 'Rumination']
+PASS  Stage1 synthetic disclosure
+PASS  Vision classes exact — ['FMD', 'IBK', 'LSD', 'Normal']
+PASS  Vision test accuracy >= 0.95 — 0.9515
+PASS  Vision test macro-F1 >= 0.95 — 0.9506
+PASS  Saved vision model contains MobileNetV2 — [('image', 'InputLayer'), ('augmentation', 'Sequential'), ('true_divide', 'TrueDivide'), ('subtract', 'Subtract'), ('mobilenetv2_1.00_224', 'Functional'), ('global_average_pooling2d', 'GlobalAveragePooling2D'), ('dropout', 'Dropout'), ('disease_class', 'Dense')]
+PASS  Saved vision model embeds preprocessing ops — [('image', 'InputLayer'), ('augmentation', 'Sequential'), ('true_divide', 'TrueDivide'), ('subtract', 'Subtract'), ('mobilenetv2_1.00_224', 'Functional'), ('global_average_pooling2d', 'GlobalAveragePooling2D'), ('dropout', 'Dropout'), ('disease_class', 'Dense')]
+PASS  Vision output head has four classes — 4
+PASS  No double external MobileNet preprocessing
+PASS  Vision cattle-only validation is disclosed
+PASS  High-confidence LSD vision result — {'FMD': 0.009999999776482582, 'IBK': 0.009999999776482582, 'LSD': 0.9599999785423279, 'Normal': 0.019999999552965164}
+PASS  High-confidence disease risk HIGH — HIGH
+PASS  Uncertain vision held for review — ['confidence_below_threshold', 'top_two_classes_too_close', 'prediction_distribution_too_uncertain']
+PASS  Uncertain vision creates MEDIUM review risk — MEDIUM
+PASS  Low-resolution image forced to review — ['image_quality_not_sufficient']
+PASS  Stage2 does not use old synthetic disease model — {'enabled': False, 'reason': 'No verified Stage-2 disease model is installed.'}
+PASS  Legacy synthetic disease model explicitly disabled
+PASS  API contract /vet/cases
+PASS  API contract /vet/cases/<case_id>/claim
+PASS  API contract /vet/cases/<case_id>/review
+PASS  API contract /vet/verified-labels
+PASS  API contract /admin/users
+PASS  API contract /admin/cases
+PASS  API contract /admin/alerts
+PASS  API contract /admin/verified-labels
+PASS  API contract /admin/models
+PASS  API contract /auth/me
+PASS  Role authorization decorator used
+PASS  Veterinary verified-label persistence
+PASS  AI-to-vet case creation
+PASS  Frontend Phase2 UI: Farmer
+PASS  Frontend Phase2 UI: Veterinarian
+PASS  Frontend Phase2 UI: Vet Cases
+PASS  Frontend Phase2 UI: Verified Labels
+PASS  Frontend Phase2 UI: Users
+PASS  Frontend Phase2 UI: AI Models
+
+ALL CORE VALIDATION CHECKS PASSED

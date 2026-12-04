@@ -1,0 +1,5 @@
+Archive:  /mnt/data/farmguard_audit/backend/models/cattle_mobilenetv2.keras
+    testing: metadata.json            OK
+    testing: config.json              OK
+    testing: model.weights.h5         OK
+No errors detected in compressed data of /mnt/data/farmguard_audit/backend/models/cattle_mobilenetv2.keras.

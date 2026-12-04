@@ -1,0 +1,22 @@
+PASS  Uses configured Overpass endpoint
+PASS  Search uses real saved coordinates
+PASS  Search queries veterinary map tags
+PASS  Search radius is capped at 50 km
+PASS  Meaningful User-Agent is sent
+PASS  Real listing name parsed
+PASS  OSM address parsed
+PASS  Public phone/website tags parsed when available
+PASS  Distance is server-calculated
+PASS  Google Maps deep link needs no API key
+PASS  OpenStreetMap source link included
+PASS  External results are source-labelled
+PASS  Provider endpoint reported
+PASS  Farmer external vet endpoint exists
+PASS  No Google billing/API key dependency remains
+PASS  Overpass service is deployment-configurable
+PASS  Search radius/result limit are admin configurable
+PASS  Frontend separates external suggestions from FarmGuardAI-approved vets
+PASS  Frontend offers Google Maps and OpenStreetMap links
+PASS  Frontend includes OSM attribution
+
+ALL EXTERNAL OSM VETERINARY DISCOVERY CHECKS PASSED
