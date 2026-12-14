@@ -1,0 +1,1874 @@
+{
+  "source": "OpenStreetMap contributors / Geofabrik",
+  "license": "ODbL",
+  "source_file": "pakistan-latest.osm.pbf",
+  "extracted_at": "2026-12-11T19:44:24.013334+00:00",
+  "facilities": [
+    {
+      "osm_type": "node",
+      "osm_id": 2623429719,
+      "name": "Unnamed veterinary facility",
+      "lat": 33.361114300000004,
+      "lng": 73.238816,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/2623429719",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 3284153391,
+      "name": "سرکری مویشی کا ڈاکٹر",
+      "lat": 33.6732742,
+      "lng": 71.5435597,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/3284153391",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "سرکری مویشی کا ڈاکٹر"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 3686417823,
+      "name": "Saleem Veterinary Clinic",
+      "lat": 31.513046300000003,
+      "lng": 74.27428230000001,
+      "address": "8km, Multan Road, Lahore",
+      "phone": "+923454743353",
+      "website": "",
+      "opening_hours": "04:00-09:00",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/3686417823",
+      "tags": {
+        "addr:city": "Lahore",
+        "addr:housenumber": "8km",
+        "addr:postcode": "54786",
+        "addr:street": "Multan Road",
+        "amenity": "veterinary",
+        "name": "Saleem Veterinary Clinic",
+        "opening_hours": "04:00-09:00",
+        "phone": "+923454743353"
+      },
+      "merged_osm_urls": [
+        "https://www.openstreetmap.org/way/364602464"
+      ]
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 3993498340,
+      "name": "Unnamed veterinary facility",
+      "lat": 35.5183988,
+      "lng": 71.74637460000001,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/3993498340",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 3996641271,
+      "name": "Veterinary Hospital",
+      "lat": 35.6378725,
+      "lng": 71.8885051,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/3996641271",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 3998754478,
+      "name": "Unnamed veterinary facility",
+      "lat": 35.7122358,
+      "lng": 71.7690805,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/3998754478",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4007196246,
+      "name": "Veterinary",
+      "lat": 36.0173002,
+      "lng": 71.7642793,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4007196246",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Veterinary"
+      },
+      "merged_osm_urls": [
+        "https://www.openstreetmap.org/way/397947168"
+      ]
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4012410033,
+      "name": "Vet Dispensry",
+      "lat": 36.3055212,
+      "lng": 73.3872132,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4012410033",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Vet Dispensry"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4013960876,
+      "name": "Unnamed veterinary facility",
+      "lat": 36.379189600000004,
+      "lng": 73.3307399,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4013960876",
+      "tags": {
+        "amenity": "veterinary"
+      },
+      "merged_osm_urls": [
+        "https://www.openstreetmap.org/way/398647000"
+      ]
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4016200058,
+      "name": "Unnamed veterinary facility",
+      "lat": 36.4234232,
+      "lng": 73.3783968,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4016200058",
+      "tags": {
+        "amenity": "veterinary"
+      },
+      "merged_osm_urls": [
+        "https://www.openstreetmap.org/way/398883026"
+      ]
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4019881846,
+      "name": "Veterinary Hospital",
+      "lat": 36.4341699,
+      "lng": 72.4058826,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4019881846",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4023016216,
+      "name": "Unnamed veterinary facility",
+      "lat": 36.6447577,
+      "lng": 73.44842170000001,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4023016216",
+      "tags": {
+        "amenity": "veterinary"
+      },
+      "merged_osm_urls": [
+        "https://www.openstreetmap.org/way/399572471"
+      ]
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4025868286,
+      "name": "Unnamed veterinary facility",
+      "lat": 36.2512893,
+      "lng": 74.5333823,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4025868286",
+      "tags": {
+        "amenity": "veterinary"
+      },
+      "merged_osm_urls": [
+        "https://www.openstreetmap.org/way/399921650"
+      ]
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4075846905,
+      "name": "Civil Veterinary Hospital",
+      "lat": 29.541434400000004,
+      "lng": 71.6320159,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4075846905",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Civil Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4116610097,
+      "name": "Dr.Farooq Malik",
+      "lat": 32.9417293,
+      "lng": 72.2690876,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4116610097",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Dr.Farooq Malik"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4273587291,
+      "name": "Veterinary Hospital ",
+      "lat": 34.0106176,
+      "lng": 71.976538,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4273587291",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Veterinary Hospital "
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4788607058,
+      "name": "Pirzada Pets Clinic",
+      "lat": 24.8118765,
+      "lng": 67.0501323,
+      "address": "Stadium Lane 4, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4788607058",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 5",
+        "addr:province": "Sindh",
+        "addr:street": "Stadium Lane 4",
+        "amenity": "veterinary",
+        "name": "Pirzada Pets Clinic"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4790153238,
+      "name": "Dr. Pirzada Vet Clinic (Animal Centre)",
+      "lat": 24.882596500000002,
+      "lng": 67.08965520000001,
+      "address": "Tipu Sultan NE, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4790153238",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Tipu Sultan NE",
+        "amenity": "clinic",
+        "name": "Dr. Pirzada Vet Clinic (Animal Centre)"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4807311323,
+      "name": "Animal Hospital",
+      "lat": 34.1525592,
+      "lng": 71.7441833,
+      "address": "Charsadda Bazar",
+      "phone": "",
+      "website": "",
+      "opening_hours": "24/7",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4807311323",
+      "tags": {
+        "addr:street": "Charsadda Bazar",
+        "amenity": "hospital",
+        "name": "Animal Hospital",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4865454223,
+      "name": "Government Veterinary Centre Tanda",
+      "lat": 32.7037238,
+      "lng": 74.3681555,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4865454223",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Government Veterinary Centre Tanda",
+        "name:en": "Government Veterinary Centre Tanda"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4923821622,
+      "name": "Pakistan Veterinary Clinic",
+      "lat": 29.406589200000003,
+      "lng": 71.67236600000001,
+      "address": "Model Town Rd, Bahawalpur",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4923821622",
+      "tags": {
+        "addr:city": "Bahawalpur",
+        "addr:street": "Model Town Rd",
+        "amenity": "veterinary",
+        "name": "Pakistan Veterinary Clinic"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 4965273760,
+      "name": "Pets and Vets (Dr. Faisal)",
+      "lat": 33.721671400000005,
+      "lng": 73.0634605,
+      "address": "Street 61, اسلام آباد",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/4965273760",
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 61",
+        "amenity": "veterinary",
+        "name": "Pets and Vets (Dr. Faisal)"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5105344544,
+      "name": "Government Veterinary Hospital",
+      "lat": 24.836428,
+      "lng": 67.2582605,
+      "address": "Mehran Highway, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5105344544",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Mehran Highway",
+        "amenity": "veterinary",
+        "name": "Government Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5130682857,
+      "name": "RPK Pet Hospital",
+      "lat": 24.7991411,
+      "lng": 67.0561423,
+      "address": "Lane 11, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5130682857",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 6",
+        "addr:province": "Sindh",
+        "addr:street": "Lane 11",
+        "amenity": "veterinary",
+        "name": "RPK Pet Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5130682858,
+      "name": "RPK Critter Care & Services",
+      "lat": 24.799102,
+      "lng": 67.05620760000001,
+      "address": "Lane 11, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5130682858",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 6",
+        "addr:province": "Sindh",
+        "addr:street": "Lane 11",
+        "amenity": "veterinary",
+        "name": "RPK Critter Care & Services"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5161112834,
+      "name": "Defence Pet Hospital",
+      "lat": 24.794282300000003,
+      "lng": 67.0665847,
+      "address": "Bukhari Commercial Lane 5, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5161112834",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 6",
+        "addr:province": "Sindh",
+        "addr:street": "Bukhari Commercial Lane 5",
+        "amenity": "veterinary",
+        "name": "Defence Pet Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163055390,
+      "name": "Kathio Animal Hospital",
+      "lat": 24.809179500000003,
+      "lng": 67.0698234,
+      "address": "Rahat Commercial Lane 2, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163055390",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 6",
+        "addr:province": "Sindh",
+        "addr:street": "Rahat Commercial Lane 2",
+        "amenity": "veterinary",
+        "name": "Kathio Animal Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163055391,
+      "name": "Animal Care Centre",
+      "lat": 24.800508,
+      "lng": 67.0697107,
+      "address": "Nishat Lane 2, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163055391",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 6",
+        "addr:province": "Sindh",
+        "addr:street": "Nishat Lane 2",
+        "amenity": "veterinary",
+        "name": "Animal Care Centre"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163055392,
+      "name": "First Aid Animal Hospital",
+      "lat": 24.797273200000003,
+      "lng": 67.0464669,
+      "address": "Khayaban e Badar, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163055392",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 5",
+        "addr:province": "Sindh",
+        "addr:street": "Khayaban e Badar",
+        "amenity": "veterinary",
+        "name": "First Aid Animal Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163055393,
+      "name": "Tabanis' Diagnostic & Medical Center",
+      "lat": 24.82317,
+      "lng": 67.0475119,
+      "address": "10th Gizri Street, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163055393",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "10th Gizri Street",
+        "amenity": "veterinary",
+        "name": "Tabanis' Diagnostic & Medical Center"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163055394,
+      "name": "Paws & Tails- Zamzama",
+      "lat": 24.817159800000002,
+      "lng": 67.04233520000001,
+      "address": "3rd Commercial Lane, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163055394",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:country": "PK",
+        "addr:place": "DHA Phase 5",
+        "addr:province": "Sindh",
+        "addr:street": "3rd Commercial Lane",
+        "amenity": "veterinary",
+        "name": "Paws & Tails- Zamzama"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163055395,
+      "name": "Avian Health Center",
+      "lat": 24.9046349,
+      "lng": 67.0716446,
+      "address": "Saba Avenue, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163055395",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:place": "Glushan e Iqbal 13 D",
+        "addr:street": "Saba Avenue",
+        "amenity": "veterinary",
+        "name": "Avian Health Center"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163208938,
+      "name": "Dr Tasneem Ahmed Pet Care Services",
+      "lat": 24.913060100000003,
+      "lng": 67.08041300000001,
+      "address": "Sahba Akhter Road, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163208938",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Sahba Akhter Road",
+        "amenity": "veterinary",
+        "name": "Dr Tasneem Ahmed Pet Care Services"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163208939,
+      "name": "Stress Free Vet Care",
+      "lat": 24.9612842,
+      "lng": 67.0622015,
+      "address": "Shahrah Sher Shah Suri, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163208939",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Shahrah Sher Shah Suri",
+        "amenity": "veterinary",
+        "name": "Stress Free Vet Care"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163208941,
+      "name": "Vetcare services",
+      "lat": 24.9668105,
+      "lng": 67.0504339,
+      "address": "Shahrah Noor Jahan, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163208941",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:place": "R85 sector 7D2 North Nazimabad",
+        "addr:street": "Shahrah Noor Jahan",
+        "amenity": "veterinary",
+        "name": "Vetcare services"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163240920,
+      "name": "Animal Clinic",
+      "lat": 24.9140067,
+      "lng": 67.091464,
+      "address": "University Road, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163240920",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "University Road",
+        "amenity": "veterinary",
+        "name": "Animal Clinic"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163241121,
+      "name": "Animal Care Clinic",
+      "lat": 24.9099025,
+      "lng": 67.1068042,
+      "address": "Rashid Minhas Road, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163241121",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Rashid Minhas Road",
+        "amenity": "veterinary",
+        "name": "Animal Care Clinic"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5163241122,
+      "name": "Veterinary Emergency Services",
+      "lat": 24.9245088,
+      "lng": 67.0771732,
+      "address": "Lyari Express Way, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5163241122",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Lyari Express Way",
+        "amenity": "veterinary",
+        "name": "Veterinary Emergency Services"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5251853728,
+      "name": "Bhittai Animal Hospital",
+      "lat": 25.371600100000002,
+      "lng": 68.32468130000001,
+      "address": "حیدرآباد",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5251853728",
+      "tags": {
+        "addr:city": "حیدرآباد",
+        "addr:city:en": "Hyderabad",
+        "addr:city:fr": "Hyderâbâd",
+        "addr:city:pa": "ਹੈਦਰਾਬਾਦ",
+        "addr:city:ur": "حیدرآباد",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Bhittai Animal Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5259596759,
+      "name": "Government Veterinary Hospital Chak No 220 RB Faisalabad",
+      "lat": 31.418063000000004,
+      "lng": 73.0406177,
+      "address": "Bakar Mandi Road, فیصل آباد",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5259596759",
+      "tags": {
+        "addr:city": "فیصل آباد",
+        "addr:city:en": "Faisalabad",
+        "addr:city:fr": "Faisalabad",
+        "addr:city:pa": "ਫ਼ੈਸਲਾਬਾਦ",
+        "addr:city:pnb": "فیصل آباد",
+        "addr:city:ur": "فیصل آباد",
+        "addr:street": "Bakar Mandi Road",
+        "amenity": "hospital",
+        "emergency": "no",
+        "healthcare": "hospital",
+        "name": "Government Veterinary Hospital Chak No 220 RB Faisalabad"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5263454896,
+      "name": "Asim Pets Clinic",
+      "lat": 31.488359700000004,
+      "lng": 74.3252234,
+      "address": "Circular Road, Lahore",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5263454896",
+      "tags": {
+        "addr:city": "Lahore",
+        "addr:street": "Circular Road",
+        "amenity": "veterinary",
+        "name": "Asim Pets Clinic"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5295119855,
+      "name": "Civil Veterinary Dispensary",
+      "lat": 30.895161700000003,
+      "lng": 73.28539310000001,
+      "address": "Ravi Road, Mouza Akbar",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5295119855",
+      "tags": {
+        "addr:city": "Mouza Akbar",
+        "addr:postcode": "56300",
+        "addr:street": "Ravi Road",
+        "amenity": "veterinary",
+        "name": "Civil Veterinary Dispensary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5510293626,
+      "name": "Animal Hospital",
+      "lat": 31.3758245,
+      "lng": 74.1707818,
+      "address": "Liaqat Ali Khan Avenue",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5510293626",
+      "tags": {
+        "addr:street": "Liaqat Ali Khan Avenue",
+        "amenity": "hospital",
+        "name": "Animal Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5639168422,
+      "name": "Dr.Yasir",
+      "lat": 31.6280892,
+      "lng": 74.2980629,
+      "address": "18, Lahore City Metro Bus System",
+      "phone": "03474179545",
+      "website": "",
+      "opening_hours": "24/7",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5639168422",
+      "tags": {
+        "addr:housenumber": "18",
+        "addr:postcode": "54000",
+        "addr:street": "Lahore City Metro Bus System",
+        "amenity": "veterinary",
+        "email": "yasirbaryar34@gmail.com",
+        "name": "Dr.Yasir",
+        "opening_hours": "24/7",
+        "phone": "03474179545"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 5967861985,
+      "name": "Dr kashif",
+      "lat": 31.628722000000003,
+      "lng": 74.28079070000001,
+      "address": "",
+      "phone": "03077267424",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/5967861985",
+      "tags": {
+        "amenity": "veterinary",
+        "email": "rkashif659@gmail.com",
+        "internet_access": "wlan",
+        "name": "Dr kashif",
+        "operator": "Dr",
+        "phone": "03077267424"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 6155004388,
+      "name": "Veterinary Hospital Bhawana",
+      "lat": 31.569817500000003,
+      "lng": 72.6484934,
+      "address": "Bhawana Link Road",
+      "phone": "",
+      "website": "",
+      "opening_hours": "Mo-Sa 09:00-18:00",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/6155004388",
+      "tags": {
+        "addr:postcode": "0477",
+        "addr:street": "Bhawana Link Road",
+        "amenity": "veterinary",
+        "name": "Veterinary Hospital Bhawana",
+        "opening_hours": "Mo-Sa 09:00-18:00"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 6216650086,
+      "name": "hamid khan",
+      "lat": 34.6207804,
+      "lng": 71.8148886,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/6216650086",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "hamid khan"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 6758597819,
+      "name": "Animal Hospital Hadeed",
+      "lat": 24.8652796,
+      "lng": 67.3516623,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/6758597819",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Animal Hospital Hadeed"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7507288477,
+      "name": "Civil Veterinary Hospital",
+      "lat": 32.156617000000004,
+      "lng": 74.1913808,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/7507288477",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Civil Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 7851198255,
+      "name": "Civil Veterinary Dispensary Matore",
+      "lat": 33.5256368,
+      "lng": 73.4716125,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/7851198255",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Civil Veterinary Dispensary Matore"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 9689695785,
+      "name": "Unnamed veterinary facility",
+      "lat": 35.9155631,
+      "lng": 74.3551563,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/9689695785",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 9833908773,
+      "name": "Saad Pet Clinic",
+      "lat": 31.470334,
+      "lng": 74.390292,
+      "address": "Saad Pet Clinic",
+      "phone": "+92 324 4720275",
+      "website": "https://saad-pet-clinic.business.site/",
+      "opening_hours": "Mo-Sa 12:00-22:00; Su 12:00-18:00",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/9833908773",
+      "tags": {
+        "addr:street": "Saad Pet Clinic",
+        "amenity": "veterinary",
+        "name": "Saad Pet Clinic",
+        "opening_hours": "Mo-Sa 12:00-22:00; Su 12:00-18:00",
+        "phone": "+92 324 4720275",
+        "website": "https://saad-pet-clinic.business.site/"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 11009736988,
+      "name": "Unnamed veterinary facility",
+      "lat": 34.4171762,
+      "lng": 71.3416854,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/11009736988",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 11068565404,
+      "name": "Mid City Pets Clinic",
+      "lat": 32.5826098,
+      "lng": 74.07597080000001,
+      "address": "Ghareeb Pura Road, Gujrat",
+      "phone": "",
+      "website": "",
+      "opening_hours": "24/7",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/11068565404",
+      "tags": {
+        "addr:city": "Gujrat",
+        "addr:postcode": "50700",
+        "addr:street": "Ghareeb Pura Road",
+        "amenity": "veterinary",
+        "description": "Deals in veterinary surgeries and treatment",
+        "name": "Mid City Pets Clinic",
+        "opening_hours": "24/7",
+        "operator": "Dr Burhan & Dr Syed Zulqarnain"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 11068642395,
+      "name": "Unnamed veterinary facility",
+      "lat": 32.583086300000005,
+      "lng": 74.0758163,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/11068642395",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 11068648105,
+      "name": "Unnamed veterinary facility",
+      "lat": 32.5824439,
+      "lng": 74.0758258,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/11068648105",
+      "tags": {
+        "amenity": "veterinary"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 11068648106,
+      "name": "Mid City Veterinary Clinic",
+      "lat": 32.5827175,
+      "lng": 74.07585230000001,
+      "address": "Ghareeb Pura Road, Gujrat",
+      "phone": "",
+      "website": "",
+      "opening_hours": "24/7",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/11068648106",
+      "tags": {
+        "addr:city": "Gujrat",
+        "addr:postcode": "50700",
+        "addr:street": "Ghareeb Pura Road",
+        "amenity": "veterinary",
+        "description": "Deals in Veterinary surgeries and General Treatment.",
+        "name": "Mid City Veterinary Clinic",
+        "opening_hours": "24/7",
+        "operator": "Dr. Burhan"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 11521059969,
+      "name": "My Pet Hospital Clifton Branch",
+      "lat": 24.8322943,
+      "lng": 67.0392617,
+      "address": "3, Khaleeq-uz-Zaman Road (Gizri Road)",
+      "phone": "03020757779",
+      "website": "",
+      "opening_hours": "24/7",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/11521059969",
+      "tags": {
+        "addr:housenumber": "3",
+        "addr:street": "Khaleeq-uz-Zaman Road (Gizri Road)",
+        "amenity": "hospital",
+        "name": "My Pet Hospital Clifton Branch",
+        "opening_hours": "24/7",
+        "phone": "03020757779"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12124330210,
+      "name": "Dr Kaleem Rajputana Vets and Pets Hospital",
+      "lat": 24.945357100000003,
+      "lng": 67.0680608,
+      "address": "block 18, Street Karachi, behind Cafe Piyala Hotel Al Sher Banquet Hall, Federal B Area Block 18 Gulberg Town, Karachi, Karachi City, Sindh, Pakistan, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12124330210",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:housenumber": "block 18",
+        "addr:street": "Street Karachi, behind Cafe Piyala Hotel Al Sher Banquet Hall, Federal B Area Block 18 Gulberg Town, Karachi, Karachi City, Sindh, Pakistan",
+        "amenity": "veterinary",
+        "name": "Dr Kaleem Rajputana Vets and Pets Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12131426824,
+      "name": "Qureshi Health System",
+      "lat": 24.9153948,
+      "lng": 67.0663502,
+      "address": "2, Federal B Area Azizabad Block 8 gulbergh, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12131426824",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "2, Federal B Area Azizabad Block 8 gulbergh",
+        "amenity": "veterinary",
+        "name": "Qureshi Health System"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12133399198,
+      "name": "Wahaj Memorial Hospital",
+      "lat": 24.921187200000002,
+      "lng": 67.07184600000001,
+      "address": "W3CC+9MX, Federal B Area Yaseenabad,",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12133399198",
+      "tags": {
+        "addr:street": "W3CC+9MX, Federal B Area Yaseenabad,",
+        "amenity": "veterinary",
+        "name": "Wahaj Memorial Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12161630744,
+      "name": "Richmond Crawford Veterinary Hospital",
+      "lat": 24.8608322,
+      "lng": 67.018561,
+      "address": "V269+CHC, , MA Jinnah Rd, Saddar Town, Karachi, Sindh, Rambagh Quarters,, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12161630744",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:housenumber": "V269+CHC",
+        "addr:street": ", MA Jinnah Rd, Saddar Town, Karachi, Sindh, Rambagh Quarters,",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Richmond Crawford Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12165279151,
+      "name": "The Elixir Pet Care",
+      "lat": 24.9338184,
+      "lng": 67.0484667,
+      "address": "Sir Syed Ahmed Rd, Block G North Nazimabad Town,, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12165279151",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Sir Syed Ahmed Rd, Block G North Nazimabad Town,",
+        "amenity": "veterinary",
+        "name": "The Elixir Pet Care"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12183374056,
+      "name": "Dr Mohib animal hospital home service Karachi",
+      "lat": 24.9446537,
+      "lng": 67.0680495,
+      "address": "Gulberg Cafe piayala, Federal B Area Block 12 Gulberg Town, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12183374056",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Gulberg Cafe piayala, Federal B Area Block 12 Gulberg Town",
+        "amenity": "veterinary",
+        "name": "Dr Mohib animal hospital home service Karachi"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12198340645,
+      "name": "Pets Paw The Animal Hospital",
+      "lat": 24.928468900000002,
+      "lng": 67.0354923,
+      "address": "Pets Paw The Animal Hospital, Times Residancy, North, Block-B Block B Nazimabad, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12198340645",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Pets Paw The Animal Hospital, Times Residancy, North, Block-B Block B Nazimabad",
+        "amenity": "veterinary",
+        "name": "Pets Paw The Animal Hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12204779079,
+      "name": "Healthy Pets Clinic Fb Area Block 5 near landi kotal chowrangi birds shops Karachi",
+      "lat": 24.935734200000002,
+      "lng": 67.0566701,
+      "address": "near Landi Kotal Chowrangi Roundabout, Block 5 Gulberg Town, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12204779079",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "near Landi Kotal Chowrangi Roundabout, Block 5 Gulberg Town",
+        "amenity": "veterinary",
+        "name": "Healthy Pets Clinic Fb Area Block 5 near landi kotal chowrangi birds shops Karachi"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12208458988,
+      "name": "PurrCure Pet Clinic Gujranwala (Animal Hospital)",
+      "lat": 32.190643900000005,
+      "lng": 74.2102186,
+      "address": "Vania Mor, Sialkot Rd, near Mughal Chowk, Rajput Colony, Gujranwala",
+      "phone": "+923076267182",
+      "website": "https://purrcurepetclinic.blogspot.com/",
+      "opening_hours": "Mo-Su 09:00-21:00",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12208458988",
+      "tags": {
+        "addr:city": "Gujranwala",
+        "addr:postcode": "52200",
+        "addr:street": "Vania Mor, Sialkot Rd, near Mughal Chowk, Rajput Colony",
+        "amenity": "hospital",
+        "contact:facebook": "https://www.facebook.com/purrcurepetclinic",
+        "description": "Welcome to PurrCure Pet Clinic, your trusted pet clinic in Gujranwala, Pakistan. Our mission is to keep your pets healthy and happy with expert care and disease prevention. We offer deworming, vaccinations, physical exams, neutering, spaying, dental care.",
+        "email": "thepurrcure@gmail.com",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general;internal;surgery",
+        "image": "https://lh3.googleusercontent.com/p/AF1QipNu-sOlUxseG8B9MbWSvyISXZ0DhsVarKFfROhA=s1360-w1360-h1020",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "loc_name": "PurrCure Pet Clinic Gujranwala (Animal Hospital)",
+        "mobile": "+923076267182",
+        "name": "PurrCure Pet Clinic Gujranwala (Animal Hospital)",
+        "official_name": "PurrCure Pet Clinic Gujranwala (Animal Hospital)",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "operator": "Dr. Ali Asadullah",
+        "operator:type": "private",
+        "phone": "+923076267182",
+        "reg_name": "PurrCure Pet Clinic Gujranwala (Animal Hospital)",
+        "short_name": "PurrCure Pet Clinic Gujranwala",
+        "start_date": "2024-05-01",
+        "website": "https://purrcurepetclinic.blogspot.com/"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12211983440,
+      "name": "AK.RAJPUT VET & PETS CLINIC",
+      "lat": 24.922195700000003,
+      "lng": 67.04772030000001,
+      "address": "W2CW+RX2 e-Humayun, Shahrah-e-Pakistan, Federal B Area Musa Colony Gulberg Town, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12211983440",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "W2CW+RX2 e-Humayun, Shahrah-e-Pakistan, Federal B Area Musa Colony Gulberg Town",
+        "amenity": "veterinary",
+        "name": "AK.RAJPUT VET & PETS CLINIC"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12213573227,
+      "name": "COMPANIONS - The Pet Clinic",
+      "lat": 24.8668657,
+      "lng": 67.026454,
+      "address": "V28G+PH, Plot # 90, Falak Arcade, 1 Depot Lines, Saddar, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12213573227",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:housenumber": "V28G+PH",
+        "addr:street": "Plot # 90, Falak Arcade, 1 Depot Lines, Saddar",
+        "amenity": "clinic",
+        "healthcare": "clinic",
+        "name": "COMPANIONS - The Pet Clinic"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12228054133,
+      "name": "Danish animal pet care hospital",
+      "lat": 24.9454412,
+      "lng": 67.0755079,
+      "address": "W3WG+67V, Federal B Area Block 18 Gulberg Town, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12228054133",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "W3WG+67V, Federal B Area Block 18 Gulberg Town",
+        "amenity": "veterinary",
+        "name": "Danish animal pet care hospital"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12250853121,
+      "name": "FurrEver Vets Animal Care",
+      "lat": 24.9281802,
+      "lng": 67.09051910000001,
+      "address": "Kashana Apartments, Block 3 Gulshan-e-Iqbal, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12250853121",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Kashana Apartments, Block 3 Gulshan-e-Iqbal",
+        "amenity": "veterinary",
+        "name": "FurrEver Vets Animal Care"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12273093150,
+      "name": "Pet Circle veterinary Clinic & Store",
+      "lat": 24.881812,
+      "lng": 67.0609369,
+      "address": "Shop#2, Family Heaven, Block 03, Near Dr.Essa Laboratory Shaheed-e-Millat Road, 03 Block, P.E.C.H.S.,, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12273093150",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "Shop#2, Family Heaven, Block 03, Near Dr.Essa Laboratory Shaheed-e-Millat Road, 03 Block, P.E.C.H.S.,",
+        "amenity": "veterinary",
+        "name": "Pet Circle veterinary Clinic & Store"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12278516404,
+      "name": "Veterinary Hospital Malir Karachi",
+      "lat": 24.8823504,
+      "lng": 67.19126270000001,
+      "address": "V5MR+2HX, Unnamed Road, Darakhshan Society Darakhshan Cooperative Housing Society Kala Board,, Karachi",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12278516404",
+      "tags": {
+        "addr:city": "Karachi",
+        "addr:street": "V5MR+2HX, Unnamed Road, Darakhshan Society Darakhshan Cooperative Housing Society Kala Board,",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Veterinary Hospital Malir Karachi"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 12677480968,
+      "name": "Veterinary (Ghora Hospital) Quetta",
+      "lat": 30.1862664,
+      "lng": 67.01436770000001,
+      "address": "Mechongy Road, Quetta",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/12677480968",
+      "tags": {
+        "addr:city": "Quetta",
+        "addr:postcode": "87300",
+        "addr:street": "Mechongy Road",
+        "amenity": "veterinary",
+        "name": "Veterinary (Ghora Hospital) Quetta"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 13146658189,
+      "name": "Abdul hafeez pets hospital",
+      "lat": 32.266199900000004,
+      "lng": 73.8047164,
+      "address": "Abdul hafeez veterinary clinic and pet house Ali pur chattha, qadirabad road, Alipur Chattha",
+      "phone": "",
+      "website": "",
+      "opening_hours": "Mo-Su 09:00-21:00",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/13146658189",
+      "tags": {
+        "addr:city": "Alipur Chattha",
+        "addr:housenumber": "Abdul hafeez veterinary clinic and pet house Ali pur chattha",
+        "addr:postcode": "52080",
+        "addr:street": "qadirabad road",
+        "amenity": "veterinary",
+        "name": "Abdul hafeez pets hospital",
+        "opening_hours": "Mo-Su 09:00-21:00",
+        "operator": "Dr usman Abdul hafeez"
+      }
+    },
+    {
+      "osm_type": "node",
+      "osm_id": 13479137012,
+      "name": "Govt Veterinary Hospital Manhala",
+      "lat": 31.5251799,
+      "lng": 74.53888160000001,
+      "address": "Masoor Pati Manhala",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/node/13479137012",
+      "tags": {
+        "addr:street": "Masoor Pati Manhala",
+        "amenity": "veterinary",
+        "name": "Govt Veterinary Hospital Manhala",
+        "name:ur": "گورنمنٹ ویٹرنری ہسپتال منہالہ"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 371684120,
+      "name": "Veterinary Hospital",
+      "lat": 29.695332150000002,
+      "lng": 72.55359955,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/371684120",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 371749006,
+      "name": "Veterinary Hospital",
+      "lat": 29.797633700000002,
+      "lng": 72.86352720000001,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/371749006",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 375036372,
+      "name": "Veterinary Hospital",
+      "lat": 29.6090057,
+      "lng": 73.13658455000001,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/375036372",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 397014257,
+      "name": "Unnamed veterinary facility",
+      "lat": 35.93975995,
+      "lng": 74.12296505,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/397014257",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 398343198,
+      "name": "Viternary centre",
+      "lat": 35.473294966666664,
+      "lng": 74.7757886,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/398343198",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Viternary centre"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 408623975,
+      "name": "Vet Hospital",
+      "lat": 24.454676325,
+      "lng": 68.24936604999999,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/408623975",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Vet Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 449710950,
+      "name": "Animal Hospital Shahkot",
+      "lat": 31.572629500000005,
+      "lng": 73.48463202500001,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/449710950",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Animal Hospital Shahkot"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 545158238,
+      "name": "Zia Veterinary Clinic",
+      "lat": 31.4836941,
+      "lng": 74.39431355,
+      "address": "Sec G Comm. Ph 1, Lahore",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/545158238",
+      "tags": {
+        "addr:city": "Lahore",
+        "addr:postcode": "54000",
+        "addr:street": "Sec G Comm. Ph 1",
+        "amenity": "veterinary",
+        "building": "yes",
+        "level": "1",
+        "name": "Zia Veterinary Clinic"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 545994890,
+      "name": "Jamshed Pets Hospital",
+      "lat": 31.484836450000003,
+      "lng": 74.39126495,
+      "address": "Lahore",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/545994890",
+      "tags": {
+        "addr:city": "Lahore",
+        "addr:postcode": "54000",
+        "amenity": "veterinary",
+        "building": "yes",
+        "level": "1",
+        "name": "Jamshed Pets Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 573878636,
+      "name": "Government veterinary hospital",
+      "lat": 29.495359816666667,
+      "lng": 72.65562551666666,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/573878636",
+      "tags": {
+        "amenity": "hospital",
+        "building": "veterinary",
+        "healthcare": "hospital",
+        "healthcare:speciality": "general",
+        "name": "Government veterinary hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 700414957,
+      "name": "Unnamed veterinary facility",
+      "lat": 34.830366525,
+      "lng": 73.06621625,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/700414957",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 868834930,
+      "name": "Govt. Veterinary Hospital",
+      "lat": 32.33267425454545,
+      "lng": 74.35187375454547,
+      "address": "511, سمبڑیال روڈ, Daska",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/868834930",
+      "tags": {
+        "addr:city": "Daska",
+        "addr:housenumber": "511",
+        "addr:postcode": "51010",
+        "addr:street": "سمبڑیال روڈ",
+        "amenity": "veterinary",
+        "barrier": "wall",
+        "description": "Deputy Director Livestock Tehsil Daska",
+        "name": "Govt. Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 907648961,
+      "name": "veterinary hospital",
+      "lat": 32.638469925,
+      "lng": 74.207652725,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/907648961",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "veterinary hospital",
+        "operator": "Government of Punjab"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1218996830,
+      "name": "Civil Veterinary Center Khomasa",
+      "lat": 33.894670725000005,
+      "lng": 70.203047875,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/1218996830",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Civil Veterinary Center Khomasa",
+        "source": "microsoft/BuildingFootprints"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1290314962,
+      "name": "Govt Veterinary Hospital",
+      "lat": 29.599212100000003,
+      "lng": 72.8450584,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/1290314962",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "layer": "1",
+        "name": "Govt Veterinary Hospital"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1342065476,
+      "name": "Unnamed veterinary facility",
+      "lat": 28.154383850000002,
+      "lng": 68.637961,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/1342065476",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1486399383,
+      "name": "Animal Hospital Samot",
+      "lat": 33.3410365,
+      "lng": 73.49982022500001,
+      "address": "101, Hospital Road",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/1486399383",
+      "tags": {
+        "addr:country": "PK",
+        "addr:housenumber": "101",
+        "addr:postcode": "47490",
+        "addr:street": "Hospital Road",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "is_in:city": "Kallar Syedan",
+        "is_in:country": "Pakistan",
+        "is_in:district": "Rawalpindi",
+        "is_in:state": "Punjab",
+        "is_in:town": "Samot",
+        "name": "Animal Hospital Samot",
+        "name:ur": "جانوروں کا ہسپتال سموٹ"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1501538732,
+      "name": "Veterinary Hospital Hayaseri",
+      "lat": 34.91538828333333,
+      "lng": 71.82797893333334,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/1501538732",
+      "tags": {
+        "amenity": "veterinary",
+        "building": "yes",
+        "name": "Veterinary Hospital Hayaseri"
+      }
+    },
+    {
+      "osm_type": "way",
+      "osm_id": 1565162494,
+      "name": "Civil Veterinary Hospital",
+      "lat": 32.342690850000004,
+      "lng": 74.6996843,
+      "address": "",
+      "phone": "",
+      "website": "",
+      "opening_hours": "",
+      "source": "OpenStreetMap",
+      "osm_url": "https://www.openstreetmap.org/way/1565162494",
+      "tags": {
+        "amenity": "veterinary",
+        "name": "Civil Veterinary Hospital"
+      }
+    }
+  ]
+}
