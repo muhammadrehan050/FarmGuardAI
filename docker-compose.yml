@@ -2,8 +2,6 @@ services:
   mongo:
     image: mongo:7
     restart: unless-stopped
-    ports:
-      - "27017:27017"
     volumes:
       - mongo_data:/data/db
     healthcheck:
@@ -17,8 +15,10 @@ services:
     build: ./backend
     restart: unless-stopped
     env_file: .env
+    environment:
+      CORS_ORIGINS: http://localhost:5174
     ports:
-      - "5000:5000"
+      - "5001:5000"
     volumes:
       - ./backend/models:/app/models
       - ./backend/uploads:/app/uploads
@@ -36,12 +36,15 @@ services:
       start_period: 25s
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5001/api
     restart: unless-stopped
     ports:
-      - "5173:80"
+      - "5174:80"
     environment:
-      - VITE_API_URL=http://localhost:5000/api
+      - VITE_API_URL=http://localhost:5001/api
     depends_on:
       backend:
         condition: service_healthy
