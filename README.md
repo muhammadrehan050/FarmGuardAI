@@ -1,4 +1,4 @@
-# FarmGuardAI — Phase 1 + Phase 2 + Phase 3 Build
+# FarmGuardAI - Intelligent Livestock Health and Veterinary Decision Support
 
 FarmGuardAI is a cattle/buffalo health-monitoring and AI decision-support platform built with React + TypeScript, Flask, MongoDB, JWT authentication, scikit-learn and TensorFlow/Keras MobileNetV2.
 
@@ -163,13 +163,25 @@ Option B: create/update one from the backend container:
 docker compose exec backend python -m training.create_admin --email admin@farmguard.local --password "YourStrongPassword123!"
 ```
 
-## Local startup — no Docker required
+## Recommended Windows Setup
 
-Backend (WSL/Linux): `cd backend && python -m flask --app app:create_app run --host=127.0.0.1 --port=5000`
+Prerequisites: Windows 11 with WSL2 mirrored networking, Ubuntu 24.04, Python 3, Node.js/npm and a running local MongoDB service.
 
-Frontend: `cd frontend && npm ci && npm run dev`
+Install python3-venv inside Ubuntu. Configure WSL mirrored networking before setup. MongoDB must be accessible at 127.0.0.1:27017.
 
-MongoDB must be running and `.env` must contain an accessible `MONGO_URI`.
+1. Clone this repository.
+2. Run SETUP-FARMGUARD.bat for initial dependency installation, secure environment generation and frontend build.
+3. Configure optional administrator credentials in the private .env file.
+4. Run START-FARMGUARD.bat for daily startup.
+5. Open http://127.0.0.1:5000.
+
+Readiness endpoint: http://127.0.0.1:5000/api/ready
+
+Liveness endpoint: http://127.0.0.1:5000/api/live
+
+Both trained screening models are included. The Windows launcher uses Linux TensorFlow CPU through WSL. No dedicated GPU or paid API is required.
+
+The setup launcher assumes system prerequisites are installed. Full clean-machine setup verification remains pending.
 
 ## Optional Docker startup
 
@@ -218,39 +230,15 @@ No production coordinates are fixed in source code. Geo policy values are enviro
 
 Important: browser geolocation requires HTTPS on production domains; localhost works for development. Haversine distance is straight-line geographic distance for geofencing, not road-routing distance.
 
-### Zero-billing public veterinarian discovery
+### Offline public veterinary directory
 
-Farmers with a usable saved real-world location get two clearly separated veterinarian sources:
+The local directory contains 95 OpenStreetMap veterinary listings extracted from Geofabrik Pakistan data. Distance is calculated from a consented farm location. External listings are not approved FarmGuardAI veterinarian accounts and cannot claim cases.
 
-1. **FarmGuardAI approved veterinarians** — registered/approved users inside FarmGuardAI who can participate in Vet Cases.
-2. **Nearby public veterinary services** — live `amenity=veterinary` / `healthcare=veterinary` map listings queried from OpenStreetMap through Overpass, ranked by FarmGuardAI-calculated distance from the farmer's saved location.
+Public veterinary contact information and availability must be independently confirmed. Map tiles and external map links may require internet access.
 
-No Google Maps Platform API key, payment card or paid Places billing is required. When public map tags contain them, FarmGuardAI can show clinic name, mapped address, phone, website, opening-hours tag and distance. External listings are explicitly marked **not FarmGuardAI verified**; farmers must confirm cattle/buffalo expertise and current availability.
+Data attribution: geo_data/README.md
 
-Every external result can open in **Google Maps** using a normal Maps search URL that requires no API key, and can also open in **OpenStreetMap**. FarmGuardAI does not treat an external listing as a veterinarian account and does not allow it to claim FarmGuardAI cases.
-
-Configure in the private `.env`:
-
-```env
-EXTERNAL_VET_PROVIDER=osm_overpass
-OSM_VET_SEARCH_RADIUS_KM=30
-OSM_VET_MAX_RESULTS=15
-OVERPASS_API_URLS=https://overpass-api.de/api/interpreter;https://overpass.kumi.systems/api/interpreter
-OVERPASS_TIMEOUT_SECONDS=12
-OVERPASS_CACHE_TTL_SECONDS=300
-OVERPASS_USER_AGENT=FarmGuardAI/1.0 veterinary-discovery
-```
-
-Public community Overpass instances are intended here for low-volume FYP/testing. For a commercial deployment, configure `OVERPASS_API_URLS` to a managed or self-hosted Overpass service and use a deployment-specific User-Agent/contact identifier. The provider is behind a generic `/external-vets` API, so the production provider can be replaced later without changing the Farmer UI contract.
-
-Validation without external network calls:
-
-```bash
-cd backend
-python tests/run_external_vets_validation.py
-```
-
-This uses a deterministic fake Overpass response to verify real-coordinate query construction, veterinary tag filtering, distance calculation, public detail parsing, provider configuration, no-Google-key dependency, map links and attribution. Final live listing availability depends on the coverage/currentness of the chosen map provider.
+The optional government directory is excluded from this public release pending redistribution permission review.
 
 ### Phase 3 verification
 
@@ -272,7 +260,6 @@ Then complete `PHASE3_REAL_DEVICE_ACCEPTANCE.md` once on the actual device so br
 
 - active-learning retraining jobs
 - personalized per-farm model promotion
-- Grad-CAM/explainability visualization
 - external veterinary/clinical validation and real Stage-1 labelled-data replacement
 
 ## Scientific limitations
@@ -307,3 +294,35 @@ To create/update an admin account without editing MongoDB manually:
 ```cmd
 scripts\create_admin.cmd
 ```
+
+## Phase 4 - AI Reliability Improvements
+
+- Enhanced ImageGuard quality checks and image rejection.
+- Grad-CAM visual explanations for supported cattle image predictions.
+- SHA-256 duplicate prediction detection and side-effect prevention.
+- Unified local server with database, frontend and AI model readiness checks.
+- Secure environment generation and Windows WSL startup launchers.
+
+## Latest Verification Results
+
+| Check | Result |
+|---|---|
+| Original backend regression suite | 28/28 passed |
+| GitHub clone regression suite | 28/28 passed |
+| Security regression tests | 12/12 passed |
+| Geofencing tests | 9/9 passed |
+| Frontend TypeScript and production build | Passed |
+| npm dependency audit | 0 reported vulnerabilities |
+| Included trained model hashes | Matched original artifacts |
+
+Tests verified on December 14, 2026. The cloned backend suite completed in 37.59 seconds.
+
+Run the regression suite from backend in the configured WSL environment:
+
+    python -m pytest tests/test_api_phase12.py tests/test_api_phase3.py tests/test_geofence.py tests/test_security_edge_cases.py -v --tb=short
+
+The synthetic JPEG fixture tests software behavior, not disease classification accuracy.
+
+## Model and Data Limitations
+
+Reported model metrics are historical training results, not independently reproduced clinical validation. Grad-CAM is an explanatory aid, not proof of disease. Device geofencing tracks reported device position, not individual animals without tracking hardware. Model redistribution permissions require independent review.
