@@ -54,3 +54,17 @@ build/
 # Local backup copies
 *.before-geofence
 *.tsbuildinfo
+
+# Private local development artifacts
+/upgrade_backups/
+/upgrade_reports/
+/logs/
+*.bson
+*.pbf
+*.zip
+*.backup
+*.bak
+*.tsbuildinfo
+/Location-V4B-Source.txt
+/location_frontend_review.txt
+/FarmGuardAI_Health_Report_*.pdf
