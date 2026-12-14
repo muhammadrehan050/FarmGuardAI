@@ -81,7 +81,7 @@ def search_nearby_veterinarians(
 ) -> tuple[list[dict], str]:
     """Search the local ODbL directory; never send farm coordinates to a provider."""
     from pathlib import Path
-    path = Path(__file__).resolve().parents[2] / 'geo_data' / 'veterinary_directory.json'
+    path = Path(__file__).resolve().parents[2] / 'geo_data' / 'veterinary_directory_v4_final.json'
     lat, lng = validate_coordinates(latitude, longitude)
     radius_km = max(0.2, min(float(radius_km), 50.0))
     max_results = max(1, min(int(max_results), 50))
