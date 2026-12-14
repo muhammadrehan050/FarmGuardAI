@@ -75,6 +75,9 @@ def init_db(app):
     _db.health_records.create_index([('animal_id', ASCENDING), ('recorded_at', DESCENDING)])
     _db.predictions.create_index([('animal_id', ASCENDING), ('created_at', DESCENDING)])
     _db.predictions.create_index([('user_id', ASCENDING), ('created_at', DESCENDING)])
+    # Historical records have no Phase 4C keys and remain untouched.
+    _db.predictions.create_index('phase4c_image_key', unique=True, sparse=True, name='phase4c_image_unique')
+    _db.alerts.create_index('phase4c_alert_key', unique=True, sparse=True, name='phase4c_alert_unique')
     _db.alerts.create_index([('user_id', ASCENDING), ('created_at', DESCENDING)])
     _db.alerts.create_index(
         [('user_id', ASCENDING), ('kind', ASCENDING), ('geo_event_id', ASCENDING)],

@@ -20,7 +20,8 @@ from .geo import haversine_km, validate_coordinates
 
 DEFAULT_OVERPASS_URLS = (
     'https://overpass-api.de/api/interpreter',
-    'https://overpass.kumi.systems/api/interpreter',
+    'https://overpass.private.coffee/api/interpreter',
+    'https://maps.vk.com/osm/tools/overpass/api/interpreter',
 )
 
 _CACHE: dict[tuple, tuple[float, list[dict]]] = {}
@@ -72,121 +73,51 @@ def _normalize_urls(urls: str | list[str] | tuple[str, ...] | None) -> list[str]
     return values or list(DEFAULT_OVERPASS_URLS)
 
 
-def search_nearby_veterinarians(
-    *,
-    latitude: float,
-    longitude: float,
-    radius_km: float = 30.0,
-    max_results: int = 15,
-    overpass_urls: str | list[str] | tuple[str, ...] | None = None,
-    timeout_seconds: float = 12.0,
-    cache_ttl_seconds: int = 300,
-    user_agent: str = 'FarmGuardAI/1.0 veterinary-discovery',
-) -> tuple[list[dict], str]:
-    """Return real OSM veterinary listings ordered by straight-line distance.
 
-    The returned provider URL indicates which Overpass instance answered. This is
-    operational metadata only and is not shown as a clinical endorsement.
-    """
+def search_nearby_veterinarians(
+    *, latitude: float, longitude: float, radius_km: float = 30.0,
+    max_results: int = 15, overpass_urls=None, timeout_seconds=12.0,
+    cache_ttl_seconds=300, user_agent='',
+) -> tuple[list[dict], str]:
+    """Search the local ODbL directory; never send farm coordinates to a provider."""
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / 'geo_data' / 'veterinary_directory.json'
     lat, lng = validate_coordinates(latitude, longitude)
     radius_km = max(0.2, min(float(radius_km), 50.0))
     max_results = max(1, min(int(max_results), 50))
-    timeout_seconds = max(3.0, min(float(timeout_seconds), 30.0))
-    cache_ttl_seconds = max(0, min(int(cache_ttl_seconds), 3600))
-
-    cache_key = (round(lat, 4), round(lng, 4), round(radius_km, 2), max_results)
-    cached = _CACHE.get(cache_key)
-    now = time.time()
-    if cached and cached[0] > now:
-        return [dict(x) for x in cached[1]], 'cache'
-
-    radius_m = int(radius_km * 1000)
-    query = f'''[out:json][timeout:{int(timeout_seconds)}];
-(
-  node["amenity"="veterinary"](around:{radius_m},{lat},{lng});
-  way["amenity"="veterinary"](around:{radius_m},{lat},{lng});
-  relation["amenity"="veterinary"](around:{radius_m},{lat},{lng});
-  node["healthcare"="veterinary"](around:{radius_m},{lat},{lng});
-  way["healthcare"="veterinary"](around:{radius_m},{lat},{lng});
-  relation["healthcare"="veterinary"](around:{radius_m},{lat},{lng});
-);
-out center tags;'''
-
-    last_error = None
-    payload = None
-    provider_url = ''
-    for url in _normalize_urls(overpass_urls):
-        request = Request(
-            url,
-            data=urlencode({'data': query}).encode('utf-8'),
-            method='POST',
-            headers={
-                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept': 'application/json',
-                'User-Agent': user_agent,
-            },
-        )
+    try:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        rows = payload['facilities']
+        if not isinstance(rows, list) or not rows:
+            raise ValueError('Empty or invalid directory')
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ExternalVetDiscoveryError('Local veterinary directory unavailable; restore the extracted JSON file.') from exc
+    out = []; seen = set()
+    for row in rows:
+        if not isinstance(row, dict): continue
         try:
-            with urlopen(request, timeout=timeout_seconds + 2) as response:
-                payload = json.loads(response.read().decode('utf-8'))
-                provider_url = url
-                break
-        except HTTPError as exc:
-            last_error = f'HTTP {exc.code}'
-        except URLError as exc:
-            last_error = str(exc.reason)
-        except (TimeoutError, json.JSONDecodeError) as exc:
-            last_error = str(exc)
-
-    if payload is None:
-        raise ExternalVetDiscoveryError(
-            'External veterinary search is temporarily unavailable'
-            + (f' ({last_error})' if last_error else '')
-        )
-
-    out: list[dict] = []
-    seen: set[tuple] = set()
-    for element in payload.get('elements') or []:
-        tags = element.get('tags') or {}
-        center = element.get('center') or {}
-        plat = element.get('lat', center.get('lat'))
-        plng = element.get('lon', center.get('lon'))
-        try:
-            plat, plng = validate_coordinates(plat, plng)
-        except ValueError:
-            continue
-
-        name = (tags.get('name') or tags.get('operator') or 'Veterinary service').strip()
-        dedupe = (name.casefold(), round(plat, 5), round(plng, 5))
-        if dedupe in seen:
-            continue
-        seen.add(dedupe)
-
-        distance = round(haversine_km(lat, lng, plat, plng), 2)
-        element_type = str(element.get('type') or '')
-        element_id = element.get('id')
-        phone = tags.get('contact:phone') or tags.get('phone') or ''
-        website = tags.get('contact:website') or tags.get('website') or ''
-        opening_hours = tags.get('opening_hours') or ''
-        specialty = tags.get('veterinary') or tags.get('healthcare:speciality') or ''
-
-        out.append({
-            'external_id': f'osm:{element_type}:{element_id}',
-            'name': name,
-            'address': _address(tags),
-            'distance_km': distance,
-            'phone': phone,
-            'website_url': website,
-            'opening_hours': opening_hours,
-            'specialty': specialty,
-            'google_maps_url': google_maps_place_url(plat, plng, name),
-            'osm_url': _osm_url(element_type, element_id),
-            'source': 'openstreetmap',
-            'provider_label': 'OpenStreetMap',
-        })
-
-    out.sort(key=lambda x: (x['distance_km'], x['name'].casefold()))
-    out = out[:max_results]
-    if cache_ttl_seconds:
-        _CACHE[cache_key] = (now + cache_ttl_seconds, [dict(x) for x in out])
-    return out, provider_url
+            a,b = validate_coordinates(row['lat'], row['lng'])
+            if not (-90 <= a <= 90 and -180 <= b <= 180): continue
+        except (ValueError, TypeError, KeyError): continue
+        distance = haversine_km(lat,lng,a,b)
+        if distance > radius_km: continue
+        kind = str(row.get('osm_type','')); ident = str(row.get('osm_id',''))
+        if kind not in ('node','way','relation') or not ident.isdigit(): continue
+        key = (kind,ident)
+        if key in seen: continue
+        seen.add(key)
+        name = str(row.get('name') or 'Unnamed veterinary facility')
+        website = str(row.get('website') or '')
+        if not website.startswith(('https://','http://')): website = ''
+        tags = row.get('tags') or {}
+        if not isinstance(tags,dict): tags = {}
+        out.append(dict(external_id=f'osm:{kind}:{ident}', name=name,
+            latitude=a, longitude=b, distance_km=round(distance,2),
+            address=str(row.get('address') or ''), phone=str(row.get('phone') or ''),
+            website_url=website, opening_hours=str(row.get('opening_hours') or ''),
+            specialty=str(tags.get('veterinary') or tags.get('healthcare:speciality') or ''),
+            google_maps_url=google_maps_place_url(a,b,name),
+            directions_url='https://www.google.com/maps/dir/?api=1&destination='+quote_plus(f'{a},{b}'),
+            osm_url=_osm_url(kind,ident), source='openstreetmap', provider_label='OpenStreetMap / local directory'))
+    out.sort(key=lambda x:(x['distance_km'],x['name'].casefold()))
+    return out[:max_results], 'local_directory'

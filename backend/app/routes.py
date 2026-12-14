@@ -2,6 +2,8 @@ from pathlib import Path
 from copy import deepcopy
 from datetime import timedelta
 import io
+import hashlib
+import json
 import uuid
 
 import bcrypt
@@ -375,6 +377,71 @@ def _ensure_case(uid, animal_id, prediction_doc):
         return case
     except DuplicateKeyError:
         return db().cases.find_one({'prediction_id': prediction_id})
+
+
+def _image_prediction_identity(uid, animal_id, result):
+    # Include the actual screening outcome so changed review/risk policies do not
+    # silently reuse a different clinical decision-support result.
+    return {
+        'user_id': uid, 'animal_id': animal_id, 'type': 'image',
+        'image_sha256': result['image_sha256'],
+        'model_name': result['model_name'], 'model_version': result['model_version'],
+        'prediction': result['prediction'], 'raw_prediction': result.get('raw_prediction'),
+        'review_required': bool(result.get('review_required')),
+        'review_reasons': result.get('review_reasons', []),
+        'risk_level': risk_for(result),
+    }
+
+
+def _ensure_image_side_effects(doc):
+    if doc['risk_level'] not in {'HIGH', 'MEDIUM'}:
+        return
+    uid, animal_id, pid = doc['user_id'], doc['animal_id'], str(doc['_id'])
+    # Existing legacy alerts count too, including resolved alerts. A retry must
+    # never reopen an alert or an already reviewed case.
+    query = {'user_id': uid, 'animal_id': animal_id, 'prediction_id': pid, 'kind': 'ai'}
+    if not db().alerts.find_one(query):
+        risk = doc['risk_level']
+        label = doc.get('raw_prediction') or doc.get('prediction')
+        review_text = ' Veterinary review is required.' if doc.get('review_required') else ''
+        try:
+            _create_alert(uid, animal_id, pid, risk, f'{risk.title()} AI health risk',
+                          f"AI screening indicates {label} ({float(doc.get('confidence') or 0)*100:.1f}% model confidence).{review_text}",
+                          extra={'phase4c_alert_key': pid})
+        except DuplicateKeyError:
+            if not db().alerts.find_one(query):
+                raise
+    _ensure_case(uid, animal_id, doc)
+
+
+def _record_image_once(uid, animal_id, result, path):
+    identity = _image_prediction_identity(uid, animal_id, result)
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    # Prefer the newest matching historical record, without altering history.
+    existing = db().predictions.find_one({'phase4c_image_key': key})
+    if existing is None:
+        existing = db().predictions.find_one(identity, sort=[('created_at', -1), ('_id', -1)])
+    if existing is not None:
+        path.unlink(missing_ok=True)
+        _ensure_image_side_effects(existing)
+        return existing, True
+    doc = {'animal_id': animal_id, 'user_id': uid, 'type': 'image',
+           'risk_level': risk_for(result), 'created_at': utcnow(), **result,
+           'image_file': path.name, 'phase4c_image_key': key}
+    snapshot = _location_snapshot(uid)
+    if snapshot:
+        doc['location'] = snapshot
+    try:
+        doc['_id'] = db().predictions.insert_one(doc).inserted_id
+    except DuplicateKeyError:
+        winner = db().predictions.find_one({'phase4c_image_key': key})
+        if winner is None:
+            raise
+        path.unlink(missing_ok=True)
+        _ensure_image_side_effects(winner)
+        return winner, True
+    _ensure_image_side_effects(doc)
+    return doc, False
 
 
 def _record_prediction(uid, animal_id, prediction_type, result, inputs=None, image_path=None):
@@ -918,6 +985,12 @@ def external_vets():
     latitude, longitude = coords[1], coords[0]
     maps_search_url = google_maps_search_url(latitude, longitude)
     settings = _geo_settings()
+    try:
+        radius = float(request.args.get("radius_km", settings["external_vet_search_radius_km"]))
+        if not 0.2 <= radius <= 50:
+            raise ValueError()
+    except (ValueError, TypeError):
+        return jsonify({"error": "Search radius must be between 0.2 and 50 km"}), 400
 
     if current_app.config.get('EXTERNAL_VET_PROVIDER', 'osm_overpass') != 'osm_overpass':
         return jsonify({
@@ -932,7 +1005,7 @@ def external_vets():
         vets, provider_url = search_nearby_veterinarians(
             latitude=latitude,
             longitude=longitude,
-            radius_km=settings['external_vet_search_radius_km'],
+            radius_km=radius,
             max_results=settings['external_vet_max_results'],
             overpass_urls=current_app.config.get('OVERPASS_API_URLS', ''),
             timeout_seconds=current_app.config.get('OVERPASS_TIMEOUT_SECONDS', 12),
@@ -951,15 +1024,31 @@ def external_vets():
     return jsonify({
         'enabled': True,
         'source': 'openstreetmap',
-        'provider': 'OpenStreetMap / Overpass',
-        'provider_endpoint': provider_url if provider_url != 'cache' else None,
-        'search_radius_km': settings['external_vet_search_radius_km'],
+        'provider': 'OpenStreetMap / Geofabrik (local directory)',
+        'provider_endpoint': None,
+        'search_radius_km': radius,
+        'stale': provider_url == 'stale_cache',
         'vets': vets,
         'google_maps_search_url': maps_search_url,
         'attribution': '© OpenStreetMap contributors',
         'attribution_url': 'https://www.openstreetmap.org/copyright',
         'disclaimer': 'External map listings are public suggestions, not FarmGuardAI-approved veterinarians. Verify cattle/buffalo expertise and current availability before relying on a listing.',
     })
+
+
+@api.get('/government-veterinary-contacts')
+@role_required('farmer')
+def government_veterinary_contacts():
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / 'geo_data' / 'government_veterinary_contacts.json'
+    try:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(payload['facilities'], list):
+            raise ValueError('Invalid directory')
+    except (OSError, ValueError, KeyError, TypeError):
+        return jsonify({'error': 'Government contact directory unavailable'}), 503
+    return jsonify(payload)
 
 
 @api.get('/geo/local-risk')
@@ -1133,9 +1222,16 @@ def image_analysis(animal_id):
 
     Config.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     path = Config.UPLOAD_DIR / f'{uuid.uuid4().hex}{ext}'
-    f.save(path)
     try:
+        f.save(path)
+        from .imageguard_phase4 import analyze as guard_analyze
+        guard = guard_analyze(path, max_bytes=Config.MAX_CONTENT_LENGTH, min_side=Config.VISION_MIN_SIDE)
+        if guard.get('verdict') != 'accept':
+            path.unlink(missing_ok=True)
+            message = guard.get('error') or ' '.join(guard.get('warnings') or []) or 'Please upload a clearer single-animal photograph.'
+            return jsonify({'error': message, 'image_guard': guard}), 400
         result = analyze_image(path)
+        result['image_guard'] = guard
     except ValueError as e:
         path.unlink(missing_ok=True)
         return jsonify({'error': str(e)}), 400
@@ -1157,7 +1253,20 @@ def image_analysis(animal_id):
         result['review_reasons'] = reasons
         result['scope_note'] = 'Buffalo is supported by FarmGuardAI records and health screening, but this cattle-trained disease image model is not independently validated on buffalo disease images.'
 
-    doc = _record_prediction(uid, animal_id, 'image', result, image_path=path)
+    explanation = result.pop('gradcam', None)
+    try:
+        doc, reused = _record_image_once(uid, animal_id, result, path)
+    except Exception:
+        # A database acknowledgement may have been lost after insertion. Keep
+        # the upload rather than risk deleting a file referenced by a record.
+        current_app.logger.exception('Image persistence failed; retry same image safely')
+        return jsonify({'error': 'Image result could not be fully saved. Retry the same image safely.'}), 503
+    doc['duplicate_reused'] = reused
+    # Guard and explanation reflect the current validated upload. Historical
+    # predictions may predate ImageGuard or Grad-CAM.
+    doc['image_guard'] = guard
+    if explanation is not None:
+        doc['gradcam'] = explanation  # response only; do not persist image bytes
     return jsonify(serialize(doc))
 
 

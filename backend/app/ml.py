@@ -450,7 +450,16 @@ def analyze_image(path):
     prediction = 'Review Required' if review_required else raw_label
     image_sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
 
+    explanation = {'status': 'unavailable', 'note': 'Explanation unavailable; screening result is unchanged.'}
+    try:
+        from .gradcam_phase4 import explain
+        explanation = explain(model, arr, probs, top_i, raw_label)
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception('Optional Grad-CAM explanation failed')
+
     return {
+        'gradcam': explanation,
         'screening_type': 'vision',
         'prediction': prediction,
         'raw_prediction': raw_label,

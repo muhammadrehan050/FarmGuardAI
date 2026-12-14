@@ -14,3 +14,4 @@ kagglehub==0.3.6
 gunicorn==23.0.0
 dill==0.4.1
 reportlab==4.4.9
+waitress==3.0.2

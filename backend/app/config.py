@@ -50,7 +50,7 @@ class Config:
     OSM_VET_MAX_RESULTS = min(50, max(1, int(os.getenv('OSM_VET_MAX_RESULTS', '15'))))
     OVERPASS_API_URLS = os.getenv(
         'OVERPASS_API_URLS',
-        'https://overpass-api.de/api/interpreter;https://overpass.kumi.systems/api/interpreter',
+        'https://overpass-api.de/api/interpreter;https://overpass.private.coffee/api/interpreter;https://maps.vk.com/osm/tools/overpass/api/interpreter',
     ).strip()
     OVERPASS_TIMEOUT_SECONDS = min(30.0, max(3.0, float(os.getenv('OVERPASS_TIMEOUT_SECONDS', '12'))))
     OVERPASS_CACHE_TTL_SECONDS = min(3600, max(0, int(os.getenv('OVERPASS_CACHE_TTL_SECONDS', '300'))))
