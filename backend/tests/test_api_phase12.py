@@ -153,12 +153,28 @@ def test_image_endpoint_can_create_review_case(client, monkeypatch):
         'confidence': .96, 'confidence_band': 'HIGH', 'review_required': False,
         'review_reasons': [], 'probabilities': {'FMD': .01, 'IBK': .01, 'LSD': .96, 'Normal': .02},
         'model_name': 'test', 'model_version': 'test', 'model_source': 'test',
+        'image_sha256': __import__('hashlib').sha256(__import__('pathlib').Path(path).read_bytes()).hexdigest(),
     })
     r = c.post(
         f'/api/animals/{animal_id}/analyze-image', headers=h,
-        data={'image': (io.BytesIO(b'fake-image-bytes'), 'cow.jpg')},
+        data={'image': (io.BytesIO(__import__('pathlib').Path(__file__).with_name('fixtures').joinpath('valid_screening.jpg').read_bytes()), 'cow.jpg')},
         content_type='multipart/form-data',
     )
     assert r.status_code == 200
     assert r.get_json()['risk_level'] == 'HIGH'
     assert db.cases.count_documents({'animal_id': animal_id, 'source_type': 'image'}) == 1
+
+
+def test_invalid_image_rejected_without_side_effects(client, monkeypatch):
+    c, db, _ = client
+    h = auth_header(register_farmer(c))
+    animal_id = c.post('/api/animals', headers=h, json={'name': 'Invalid Image Cow', 'tag_number': 'IMG-002', 'species': 'Cattle', 'breed': 'Sahiwal', 'gender': 'Female'}).get_json()['_id']
+    import app.routes as routes
+    def forbidden_inference(path):
+        raise AssertionError('Invalid image reached AI inference')
+    monkeypatch.setattr(routes, 'analyze_image', forbidden_inference)
+    collections = [db.predictions, db.alerts, db.cases]
+    before = [x.count_documents({}) for x in collections]
+    r = c.post(f'/api/animals/{animal_id}/analyze-image', headers=h, data={'image': (io.BytesIO(b'invalid-image-bytes'), 'invalid.jpg')}, content_type='multipart/form-data')
+    assert r.status_code == 400, r.get_json()
+    assert [x.count_documents({}) for x in collections] == before
