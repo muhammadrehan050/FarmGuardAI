@@ -1,3 +1,4 @@
+import LocationMapV2 from "./LocationMapV2";
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -112,7 +113,7 @@ function Auth({ done }: { done: (user: SessionUser) => void }) {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <div className="brand big"><div className="logo">FG</div><div>FarmGuardAI <span>AI</span></div></div>
+        <div className="brand big"><div className="logo">FG</div><div>FarmGuardAI</div></div>
         <h1>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
         <p>AI-assisted cattle and buffalo health monitoring.</p>
         <form onSubmit={submit}>
@@ -182,7 +183,7 @@ export default function App() {
   return (
     <div className="app">
       <aside>
-        <div className="brand"><div className="logo">FG</div><div>FarmGuardAI <span>AI</span></div></div>
+        <div className="brand"><div className="logo">FG</div><div>FarmGuardAI</div></div>
         <div className="role-chip">{user.role.replace('_', ' ')}</div>
         <div className="navlabel">WORKSPACE</div>
         {nav.map(([name, Icon]) => (
@@ -384,13 +385,34 @@ function ImageAI({ animals, refresh, setNotice }: { animals: Animal[]; refresh: 
   const [id, setId] = useState(animals[0]?._id || '');
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<any>(null);
+  const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
+  const [preview, setPreview] = useState('');
+  useEffect(() => {
+    if (!file) { setPreview(''); return; }
+    const url = URL.createObjectURL(file); setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
   async function run(e: React.FormEvent) {
-    e.preventDefault(); if (!file) return;
+    e.preventDefault(); if (!file || !id || inFlight.current) return;
+    inFlight.current = true; setBusy(true); setResult(null); setNotice('');
     const fd = new FormData(); fd.append('image', file);
-    try { setNotice(''); const r = await api(`/animals/${id}/analyze-image`, { method: 'POST', body: fd }); setResult(r); refresh(); }
-    catch (e: any) { setNotice(e.message); }
+    try { const r = await api(`/animals/${id}/analyze-image`, { method: 'POST', body: fd }); setResult(r); refresh(); }
+    catch (e: any) { setResult(null); setNotice(e.message); }
+    finally { inFlight.current = false; setBusy(false); }
   }
-  return <div className="grid2"><Panel title="MobileNetV2 image analysis"><form onSubmit={run}><label>Animal</label><select value={id} onChange={e => setId(e.target.value)} required><option value="">Select animal</option>{animals.map(a => <option key={a._id} value={a._id}>{a.name} · {a.tag_number} · {a.species}</option>)}</select><div className="drop"><Sparkles size={28} /><b>Upload cattle or buffalo image</b><span>JPG, PNG or WEBP · image quality and uncertainty checks are applied</span><input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] || null)} /></div><button className="primary" disabled={!id || !file}>Analyze image</button></form></Panel><Panel title="Visual screening result">{result ? <ResultCard r={result} /> : <Empty text="Upload an unseen cattle/buffalo image for MobileNetV2 decision-support screening." />}</Panel></div>;
+  const cam = result?.gradcam;
+  const guard = result?.image_guard;
+  const safeImage = (v: unknown): v is string => typeof v === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
+  return <div className="grid2"><Panel title="MobileNetV2 image analysis"><form onSubmit={run}>
+    <label>Animal</label><select value={id} disabled={busy} onChange={e => { setId(e.target.value); setResult(null); setNotice(''); }} required><option value="">Select animal</option>{animals.map(a => <option key={a._id} value={a._id}>{a.name} · {a.tag_number} · {a.species}</option>)}</select>
+    <div className="drop"><Sparkles size={28} /><b>Upload cattle or buffalo image</b><span>JPG, PNG or WEBP · image quality and uncertainty checks are applied</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e => { setFile(e.target.files?.[0] || null); setResult(null); setNotice(''); }} />{preview && <img src={preview} alt="Selected image" style={{ maxWidth: '100%', maxHeight: 240, objectFit: 'contain', borderRadius: 8 }} />}</div>
+    <button className="primary" disabled={busy || !id || !file}>{busy ? 'Analyzing image…' : 'Analyze image'}</button></form></Panel>
+    <Panel title="Visual screening result">{result ? <><ResultCard r={result} />
+    {result.duplicate_reused && <div className="quality-box"><b>Previously analyzed image</b><small>Existing screening record reused. No duplicate alert or veterinary case was created; missing linked records may be recovered.</small></div>}
+    {guard && <div className="quality-box"><b>ImageGuard validation: {String(guard.verdict || '')}</b><span>{guard.metrics?.width} × {guard.metrics?.height} pixels · Blur score: {guard.metrics?.blur_score}</span>{guard.warnings?.map((w: string, i: number) => <small key={i}>{w}</small>)}<small>Quality checks only; species and clinical validity are not established.</small></div>}
+    {cam?.status === 'available' && safeImage(cam.input_image) && safeImage(cam.overlay) ? <div className="quality-box"><b>Explainable AI · Grad-CAM</b><div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:12}}><div><small>Model input</small><img src={cam.input_image} alt="Model input" style={{width:'100%',borderRadius:8}} /></div><div><small>Grad-CAM overlay</small><img src={cam.overlay} alt="Grad-CAM heatmap" style={{width:'100%',borderRadius:8}} /></div></div><small>Explained raw class: {cam.class}. {cam.note}</small></div> : cam && <div className="quality-box"><small>Grad-CAM explanation unavailable. Screening result is unchanged.</small></div>}
+    </> : <Empty text={busy ? 'Analyzing image…' : 'Upload an unseen cattle/buffalo image for MobileNetV2 decision-support screening.'} />}</Panel></div>;
 }
 
 function Alerts({ data, refresh }: { data: any[]; refresh: () => void }) {
@@ -475,6 +497,36 @@ function LocationSummary({ location }: { location: any }) {
   return <div className="location-summary"><div><small>Coordinates</small><b>{c.length === 2 ? `${Number(c[1]).toFixed(6)}, ${Number(c[0]).toFixed(6)}` : '—'}</b></div><div><small>Source</small><b>{String(location.source || '—').replaceAll('_', ' ')}</b></div><div><small>Accuracy</small><b>{location.accuracy_m != null ? `${Math.round(location.accuracy_m)} m` : 'User-confirmed manual'}</b></div><div><small>Geo status</small><b>{location.usable_for_geo ? 'Usable' : 'Needs better location quality'}</b></div>{location.label && <div><small>Label</small><b>{location.label}</b></div>}</div>;
 }
 
+function GovernmentVeterinaryContactsV4B() {
+  const [directory, setDirectory] = useState<any>(null);
+  const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
+  const [phoneOnly, setPhoneOnly] = useState(false);
+  useEffect(() => {
+    let active = true;
+    api('/government-veterinary-contacts').then((d: any) => { if (active) setDirectory(d); }).catch((e: any) => { if (active) setError(e.message || 'Directory unavailable'); });
+    return () => { active = false; };
+  }, []);
+  const rows: any[] = Array.isArray(directory?.facilities) ? directory.facilities : [];
+  const filtered = rows.filter(v => (!phoneOnly || !!v.phone) && `${v.name} ${v.region}`.toLowerCase().includes(query.trim().toLowerCase()));
+  return <section className="panel location-v4-wide">
+    <div className="panel-title"><h3>Government veterinary contacts — ICT</h3></div>
+    <p className="helper">Published government focal-person contacts. Separate from nearby mapped clinics; no verified coordinates or distances. Confirm availability and livestock expertise before visiting.</p>
+    {error && <div className="error">{error}</div>}
+    {!directory && !error && <div className="info">Loading government contacts...</div>}
+    {directory && <>
+      <div className="button-row">
+        {directory.department_phone && <a className="secondary map-link" href={'tel:'+String(directory.department_phone).replace(/[^+0-9]/g,'')}>Department contact: {directory.department_phone}</a>}
+        <a className="secondary map-link" href="https://ictadministration.gov.pk/livestock-dairy-development/" target="_blank" rel="noreferrer">Official directory</a>
+      </div>
+      <div className="location-v4-filters"><div><label>Search government facility</label><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Facility or region" /></div><label className="checkline"><input type="checkbox" checked={phoneOnly} onChange={e=>setPhoneOnly(e.target.checked)} /> Phone listed only</label></div>
+      <p className="helper">{filtered.length} of {rows.length} government listings · {filtered.filter(v=>v.phone).length} with published contact.</p>
+      <div className="nearby-list location-v4-results">{filtered.map(v=><div className="nearby-card external-vet-card" key={v.name}><div><b>{v.name}</b><small>{v.region}</small><small>Published focal person · not FarmGuardAI approved</small>{v.phone ? <small>{v.phone} <a href={'tel:'+String(v.phone).replace(/[^+0-9]/g,'')}>Call</a></small> : <small>Phone not listed; use department contact.</small>}<div className="external-actions"><a className="secondary tiny map-link" href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(String(v.name).replace(/^CVH /,'Civil Veterinary Hospital ').replace(/^CVC /,'Civil Veterinary Centre ')+' Islamabad Pakistan')} target="_blank" rel="noreferrer">Search on Google Maps</a></div></div></div>)}</div>
+      {!filtered.length && <Empty text="No government contacts match these filters." />}
+    </>}
+  </section>;
+}
+
 function FarmerLocation({ refresh }: { refresh: () => void }) {
   const [data, setData] = useState<any>(null);
   const [vets, setVets] = useState<any[]>([]);
@@ -482,6 +534,14 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
   const [externalVets, setExternalVets] = useState<any[]>([]);
   const [externalMeta, setExternalMeta] = useState<any>(null);
   const [externalBusy, setExternalBusy] = useState(false);
+  const [searchRadius, setSearchRadius] = useState(25);
+  const radiusRef = useRef(25);
+  const externalRequest = useRef(0);
+  const [vetQuery, setVetQuery] = useState('');
+  const [phoneOnly, setPhoneOnly] = useState(false);
+  const [vetType, setVetType] = useState('all');
+  const [focusVet, setFocusVet] = useState<any>(null);
+  const [livePoint, setLivePoint] = useState<any>(null);
   const [label, setLabel] = useState('Farm location');
   const [manual, setManual] = useState<any>({ latitude: '', longitude: '', confirmed_real_world: false });
   const [busy, setBusy] = useState(false);
@@ -502,17 +562,23 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
   const watchIdRef = useRef<number | null>(null);
   const positionBusyRef = useRef(false);
 
-  async function loadExternalVets() {
+  async function loadExternalVets(radius = radiusRef.current) {
+    const request = ++externalRequest.current;
     setExternalBusy(true);
+    setExternalVets([]);
+    setExternalMeta(null);
+    setFocusVet(null);
     try {
-      const ev = await api('/external-vets');
+      const ev = await api(`/external-vets?radius_km=${radius}`);
+      if (request !== externalRequest.current) return;
       setExternalMeta(ev);
       setExternalVets(ev.vets || []);
     } catch (e: any) {
+      if (request !== externalRequest.current) return;
       setExternalMeta({ enabled: true, error: e.message });
       setExternalVets([]);
     } finally {
-      setExternalBusy(false);
+      if (request === externalRequest.current) setExternalBusy(false);
     }
   }
 
@@ -557,6 +623,9 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
       } else {
         setVets([]);
         setRisk(null);
+        ++externalRequest.current;
+        setExternalBusy(false);
+        setFocusVet(null);
         setExternalVets([]);
         setExternalMeta(null);
       }
@@ -648,6 +717,7 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
     watchIdRef.current = null;
     positionBusyRef.current = false;
     setTracking(false);
+    setLivePoint(null);
 
     if (showMessage) {
       setInfo('Live geofence tracking stopped.');
@@ -727,6 +797,7 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
 
     const watchId = navigator.geolocation.watchPosition(
       pos => {
+        setLivePoint({latitude:pos.coords.latitude, longitude:pos.coords.longitude, accuracy_m:pos.coords.accuracy});
         if (positionBusyRef.current) return;
         positionBusyRef.current = true;
 
@@ -796,8 +867,19 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
     geofence?.required_confirmations ??
     geofenceForm.required_confirmations;
 
+  const filteredVets = externalVets.filter(v => {
+    const text = `${v.name || ''} ${v.address || ''} ${v.specialty || ''}`.toLowerCase();
+    const match = vetType === 'all' || (vetType === 'public' && /government|civil veterinary|govt/.test(text)) || (vetType === 'livestock' && /livestock|cattle|buffalo|bovine/.test(text)) || (vetType === 'pet' && /\bpets?\b|companion animal/.test(text));
+    return match && (!phoneOnly || !!v.phone) && text.includes(vetQuery.trim().toLowerCase());
+  });
   return (
-    <div className="grid2 geo-grid">
+    <div className="grid2 geo-grid location-v4">
+      <section className="panel location-v4-wide">
+        <div className="panel-title"><h3>Farm & veterinary map</h3></div>
+        <p className="helper">Explore saved farm, live device and matching public listings. Distances are straight-line estimates.</p>
+        <LocationMapV2 location={data?.location} geofence={geofence} live={livePoint} vets={filteredVets} focusVet={focusVet} />
+        {!data?.location && <Empty text="Save a farm location to display the map." />}
+      </section>
       <Panel title="Farm location">
         <p className="helper">
           Use the device/browser location for real GPS/Wi-Fi positioning. On production domains, browser geolocation requires HTTPS.
@@ -1057,13 +1139,21 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
         )}
       </Panel>
 
-      <Panel title="Nearby public veterinary services">
+      <section className="panel location-v4-wide"><div className="panel-title"><h3>Nearby public veterinary services</h3></div>
         <p className="helper">
-          FarmGuardAI uses your saved real location to query OpenStreetMap through a configurable Overpass service.
+          FarmGuardAI searches a downloaded OpenStreetMap / Geofabrik directory locally. Listings may be incomplete or outdated.
           No Google API key, card, or paid Maps billing is required. These are external public listings and are not automatically FarmGuardAI-approved.
         </p>
 
-        {externalBusy && <div className="info">Searching live map data for nearby veterinary services...</div>}
+        <div className="location-v4-filters">
+          <div><label>Search radius (km)</label><select value={searchRadius} onChange={e => {const radius=Number(e.target.value); radiusRef.current=radius; setSearchRadius(radius); if(data?.location?.usable_for_geo) void loadExternalVets(radius);}} disabled={busy || !data?.location?.usable_for_geo}>{[5,10,25,50].map(n => <option key={n} value={n}>{n} km</option>)}</select></div>
+          <div><label>Search name or address</label><input value={vetQuery} onChange={e=>setVetQuery(e.target.value)} placeholder="Find a facility" /></div>
+          <div><label>Listing keywords (not verified specialty)</label><select value={vetType} onChange={e=>setVetType(e.target.value)}><option value="all">All listings</option><option value="public">Government / civil keywords</option><option value="livestock">Livestock keywords</option><option value="pet">Pet keywords</option></select></div>
+          <label className="checkline"><input type="checkbox" checked={phoneOnly} onChange={e=>setPhoneOnly(e.target.checked)} /> Phone listed only</label>
+        </div>
+        <p className="helper">{filteredVets.length} matching of {externalVets.length} returned listings · {filteredVets.filter(v=>v.phone).length} with phone. Unknown specialty remains unclassified.</p>
+        {externalMeta?.stale && <div className="notice">Cached listings: provider temporarily unavailable. Confirm details before visiting.</div>}
+        {externalBusy && <div className="info">Searching local veterinary directory...</div>}
         {externalMeta?.error && <div className="error">{externalMeta.error}</div>}
         {externalMeta?.enabled === false && (
           <div className="notice">
@@ -1071,19 +1161,22 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
           </div>
         )}
 
-        {externalVets.length ? (
-          <div className="nearby-list">
-            {externalVets.map(v => (
+        {filteredVets.length ? (
+          <div className="nearby-list location-v4-results">
+            {filteredVets.map((v, index) => (
               <div className="nearby-card external-vet-card" key={v.external_id}>
                 <div>
                   <b>{v.name}</b>
+                  {index === 0 && <small>Nearest matching listing</small>}
                   {v.address && <small>{v.address}</small>}
-                  {v.phone && <small>{v.phone}</small>}
+                  {v.phone ? <small>{v.phone} <a href={"tel:"+String(v.phone).replace(/[^+0-9]/g, "")}>Call</a></small> : <small>Phone not listed</small>}
+                  {v.directions_url && <a href={v.directions_url} target="_blank" rel="noreferrer">Directions</a>}
                   {v.opening_hours && <small>Hours: {v.opening_hours}</small>}
                   {v.specialty && <small>Specialty tag: {v.specialty}</small>}
                   <small><span className="osm-attribution">OpenStreetMap</span> listing · not FarmGuardAI verified</small>
 
                   <div className="external-actions">
+                    <button type="button" className="secondary tiny" onClick={()=>{setFocusVet({id:v.external_id}); document.getElementById("location-v4-map")?.scrollIntoView({block:"center",behavior:"smooth"});}}>Show on map</button>
                     {v.google_maps_url && (
                       <a className="secondary tiny map-link" href={v.google_maps_url} target="_blank" rel="noreferrer">
                         <ExternalLink size={14} /> Open in Google Maps
@@ -1112,18 +1205,18 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
           !externalBusy &&
           data?.location?.usable_for_geo &&
           externalMeta?.enabled !== false && (
-            <Empty text="No mapped veterinary services were returned inside the configured search radius." />
+            <Empty text={externalVets.length ? "No listings match these filters." : "No mapped veterinary services were returned inside the configured search radius."} />
           )
         )}
 
         <div className="button-row">
           {data?.location?.usable_for_geo && (
-            <button className="secondary" onClick={loadExternalVets} disabled={externalBusy}>
+            <button className="secondary" onClick={()=>void loadExternalVets()} disabled={externalBusy || busy}>
               {externalBusy ? 'Searching...' : 'Refresh public suggestions'}
             </button>
           )}
-          {externalMeta?.google_maps_search_url && (
-            <a className="primary map-link" href={externalMeta.google_maps_search_url} target="_blank" rel="noreferrer">
+          {data?.location?.usable_for_geo && (
+            <a className="primary map-link" href={externalMeta?.google_maps_search_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`veterinary clinic or livestock hospital near ${data.location.point.coordinates[1]},${data.location.point.coordinates[0]}`)}`} target="_blank" rel="noreferrer">
               <ExternalLink size={16} /> Search directly on Google Maps
             </a>
           )}
@@ -1142,7 +1235,9 @@ function FarmerLocation({ refresh }: { refresh: () => void }) {
           Public map listings can include companion-animal clinics and may be incomplete or outdated.
           Confirm cattle/buffalo expertise, current availability and contact details before relying on a suggested provider.
         </div>
-      </Panel>
+      </section>
+
+      <GovernmentVeterinaryContactsV4B />
 
       <Panel title="Local verified disease activity">
         {risk?.available ? (
